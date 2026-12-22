@@ -1299,7 +1299,7 @@
 
     const v8, 0x7f080ae7
 
-    const/16 v10, 0xb1
+    const/16 v10, 0xa1
 
     invoke-static/range {v0 .. v10}, LE9/i;->addCustom(Ljava/util/ArrayList;Lp3/d;IIIIIIIII)V
 
@@ -1320,7 +1320,7 @@
 
     const v8, 0x7f080aed
 
-    const/16 v10, 0xb2
+    const/16 v10, 0x6e
 
     invoke-static/range {v0 .. v10}, LE9/i;->addCustom(Ljava/util/ArrayList;Lp3/d;IIIIIIIII)V
 
@@ -1341,7 +1341,7 @@
 
     const v8, 0x7f080b02
 
-    const/16 v10, 0xb3
+    const/16 v10, 0xa0
 
     invoke-static/range {v0 .. v10}, LE9/i;->addCustom(Ljava/util/ArrayList;Lp3/d;IIIIIIIII)V
 

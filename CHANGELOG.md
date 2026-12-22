@@ -1,5 +1,12 @@
 # Changelog
 
+## `v6.7.000500.0-hos3-r8` (2026-12-22)
+- **Fixed Video mode black screen on `Leica M3`, `Leica M9`, and `Leica M10-R`:**
+  - Remapped Video mode `tagUniqueFilterId` values in `E9/i.smali` from nonexistent `177`/`178`/`179` to valid native `/odm/etc/camera/videofilter/` HAL slots (`161` → `161_KP160.png`, `110` → `110_BlackGold.png`, `160` → `160_Vivid.png`; dropped unnecessary `Ii/q0.smali` patch).
+- **Overlaid all 6 custom `512×512` 3D LUT PNGs into `odm/etc/camera/videofilter/`** (mounted with SELinux context `u:object_r:vendor_configs_file:s0` via `customize.sh` & KernelSU/NoMount):
+  - `161_KP160.png` (`Leica M3`), `110_BlackGold.png` (`Leica M9`), `160_Vivid.png` (`Leica M10-R`), `159_Flowers.png` (`Portra 400`), `144_RedHero.png` (`CineStill 800T`), `146_TactileGreen.png` (`Classic Chrome`)
+  - All 6 custom filters now render their real custom LUT color grades in **Video mode** too (no black screen and no stock Xiaomi `/odm/` LUT fallback).
+
 ## `v6.7.000500.0-hos3-r7` (2026-12-22)
 - Added **native per-filter film grain & gentle vignette** (`p3/d.smali` + `EffectController.smali`, rendered by Xiaomi's CandySDK on both live preview and saved photos/video):
   - **Leica M3:** grain `0.42`, soft vignette `0.25` *(replaces harsh `1.00` default vignette)*

@@ -9,7 +9,7 @@ KernelSU / KernelSU-Next / Magisk module porting **Xiaomi 17 Ultra (`nezha`) Lei
 ## Features & Patches
 
 ### 1. Six Custom Calibrated `512×512` 3D LUTs in Leica Looks (Photo & Video)
-Appended directly after `LEICA BLU` in both **Photo** and **Video** Leica Looks strips (all 13 stock Leica Looks remain intact), with native per-filter film grain & gentle vignette (preview + saved photos/video), custom names, custom `(i)` film-stock info descriptions, and matching 2-line Leica-style badges on both strip tiles and the bottom-right viewfinder pill:
+Appended directly after `LEICA BLU` in both **Photo** and **Video** Leica Looks strips (all 13 stock Leica Looks remain intact), backed by both in-APK `res/raw/` Photo LUTs and `/odm/etc/camera/videofilter/` Video HAL LUT overlays, with native per-filter film grain & gentle vignette (preview + saved photos/video), custom names, custom `(i)` film-stock info descriptions, and matching 2-line Leica-style badges on both strip tiles and the bottom-right viewfinder pill:
 
 | Filter Name | Tile & Pill Badge | Film Grain / Vignette | LUT File | Emulated Look |
 | :--- | :--- | :--- | :--- | :--- |
