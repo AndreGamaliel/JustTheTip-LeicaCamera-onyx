@@ -178,7 +178,7 @@
 .end method
 
 .method public final m(Lcom/android/camera/data/data/d;)V
-    .locals 1
+    .locals 2
 
     const-string v0, "data"
 
@@ -188,12 +188,23 @@
 
     if-eqz p0, :cond_0
 
-    invoke-static {p0, p1}, Lcom/android/camera/fragment/d;->bindCustomBadge(Landroid/widget/ImageView;Lcom/android/camera/data/data/d;)Z
+    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
-    move-result v0
+    move-result-object v0
 
-    if-nez v0, :cond_0
+    iget v1, p1, Lcom/android/camera/data/data/d;->l:I
 
+    invoke-static {v0, v1}, LE9/e;->customBadgeDrawable(Landroid/content/res/Resources;I)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    if-eqz v0, :jtt_g_std
+
+    invoke-virtual {p0, v0}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    return-void
+
+    :jtt_g_std
     iget p1, p1, Lcom/android/camera/data/data/d;->k:I
 
     invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setImageResource(I)V

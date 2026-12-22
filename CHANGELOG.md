@@ -1,5 +1,17 @@
 # Changelog
 
+## `v6.7.000500.0-hos3-r7` (2026-12-22)
+- Added **native per-filter film grain & gentle vignette** (`p3/d.smali` + `EffectController.smali`, rendered by Xiaomi's CandySDK on both live preview and saved photos/video):
+  - **Leica M3:** grain `0.42`, soft vignette `0.25` *(replaces harsh `1.00` default vignette)*
+  - **Leica M9:** fine CCD grain `0.18`, no vignette
+  - **Leica M10-R:** clean digital `0.00`
+  - **Portra 400:** smooth film grain `0.35`, soft vignette `0.18`
+  - **CineStill 800T:** authentic ISO 800T street grain `0.55`, subtle vignette `0.25`
+  - **Classic Chrome:** fine documentary grain `0.28`, light vignette `0.15`
+- Unlocked all **6 custom LUTs in Video mode** (`E9/i.smali -> d()` + `Ii/q0.smali`).
+- Added **matching 2-line badges on the bottom-right viewfinder pill** (`Z0.smali`, `Dc/N.smali`, `E9/e.smali`, `E9/i.smali`) so the closed pill displays `LEICA M3`, `LEICA M9`, `LEICA M10R`, `FILM P400`, `FILM 800T`, `FILM CHRM` with Leica active color tinting.
+- Added **custom `(i)` info sheet film-stock descriptions** (`E9/e.smali`) for all 6 custom filters.
+
 ## `v6.7.000500.0-hos3-r6` (2026-12-22)
 - Wired all **6 custom calibrated 3D LUTs** (`Leica M3`, `Leica M9`, `Leica M10-R`, `Portra 400`, `CineStill 800T`, `Classic Chrome`) directly into the Leica Looks filter strip (`E9/i.smali` — `LeicaLooksFilterConfig`) right after `LEICA BLU`, keeping all 13 stock Leica Looks intact.
 - Added dynamic 2-line Leica-style tile badges (`LEICA / M3`, `LEICA / M9`, `LEICA / M10R`, `FILM / P400`, `FILM / 800T`, `FILM / CHRM`) in `G.smali`, `d.smali`, and `E9/e.smali`, plus custom filter titles in `S9/g.smali` and `E9/e.smali`.

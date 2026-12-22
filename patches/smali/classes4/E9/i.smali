@@ -1181,14 +1181,16 @@
     goto :goto_0
 
     :cond_1
-    invoke-static {v0}, LE9/i;->appendCustom(Ljava/util/ArrayList;)V
+    const/16 v1, 0xa
+
+    invoke-static {v0, v1}, LE9/i;->appendCustom(Ljava/util/ArrayList;I)V
 
     invoke-static {v0}, Lqv/q;->D(Ljava/util/List;)V
 
     return-object v0
 .end method
 
-.method private static addCustom(Ljava/util/ArrayList;Lp3/d;IIIIIII)V
+.method private static addCustom(Ljava/util/ArrayList;Lp3/d;IIIIIIIII)V
     .locals 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -1197,7 +1199,7 @@
             "Lj3/b;",
             ">;",
             "Lp3/d;",
-            "IIIIIII)V"
+            "IIIIIIIII)V"
         }
     .end annotation
 
@@ -1205,9 +1207,7 @@
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    const/16 v1, 0xa
-
-    iput v1, v0, Lj3/b;->a:I
+    iput p9, v0, Lj3/b;->a:I
 
     invoke-virtual {p1}, Ljava/lang/Enum;->ordinal()I
 
@@ -1251,23 +1251,36 @@
 
     iput-object v1, v0, Lj3/b;->h:Ljava/util/ArrayList;
 
+    const/4 v1, 0x7
+
+    if-ne p9, v1, :jtt_c_novid
+
+    invoke-static {p9, p10}, LC9/n;->h(II)I
+
+    move-result v1
+
+    iput v1, v0, Lj3/b;->n:I
+
+    :jtt_c_novid
     invoke-virtual {p0, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     return-void
 .end method
 
-.method private static appendCustom(Ljava/util/ArrayList;)V
-    .locals 9
+.method private static appendCustom(Ljava/util/ArrayList;I)V
+    .locals 11
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
             "Ljava/util/ArrayList<",
             "Lj3/b;",
-            ">;)V"
+            ">;I)V"
         }
     .end annotation
 
     move-object v0, p0
+
+    move v9, p1
 
     # 1. Leica M3 (Monopan 50 B&W)
     sget-object v1, Lp3/d;->b1:Lp3/d;
@@ -1280,13 +1293,15 @@
 
     const v5, 0x7f080b7c
 
-    const v6, 0x7f0808fd
+    const v6, 0x7f080244
 
     const v7, 0x7f14050b
 
     const v8, 0x7f080ae7
 
-    invoke-static/range {v0 .. v8}, LE9/i;->addCustom(Ljava/util/ArrayList;Lp3/d;IIIIIII)V
+    const/16 v10, 0xb1
+
+    invoke-static/range {v0 .. v10}, LE9/i;->addCustom(Ljava/util/ArrayList;Lp3/d;IIIIIIIII)V
 
     # 2. Leica M9 (Kodak CCD)
     sget-object v1, Lp3/d;->Q0:Lp3/d;
@@ -1299,13 +1314,15 @@
 
     const v5, 0x7f080b92
 
-    const v6, 0x7f0808fd
+    const v6, 0x7f0810cb
 
     const v7, 0x7f14050f
 
     const v8, 0x7f080aed
 
-    invoke-static/range {v0 .. v8}, LE9/i;->addCustom(Ljava/util/ArrayList;Lp3/d;IIIIIII)V
+    const/16 v10, 0xb2
+
+    invoke-static/range {v0 .. v10}, LE9/i;->addCustom(Ljava/util/ArrayList;Lp3/d;IIIIIIIII)V
 
     # 3. Leica M10-R (Modern CMOS)
     sget-object v1, Lp3/d;->J0:Lp3/d;
@@ -1318,13 +1335,15 @@
 
     const v5, 0x7f080ba5
 
-    const v6, 0x7f0808fd
+    const v6, 0x7f080249
 
     const v7, 0x7f14051d
 
     const v8, 0x7f080b02
 
-    invoke-static/range {v0 .. v8}, LE9/i;->addCustom(Ljava/util/ArrayList;Lp3/d;IIIIIII)V
+    const/16 v10, 0xb3
+
+    invoke-static/range {v0 .. v10}, LE9/i;->addCustom(Ljava/util/ArrayList;Lp3/d;IIIIIIIII)V
 
     # 4. Portra 400 (Kodak Film)
     sget-object v1, Lp3/d;->x0:Lp3/d;
@@ -1337,13 +1356,15 @@
 
     const v5, 0x7f080b99
 
-    const v6, 0x7f0808d2
+    const v6, 0x7f080b7a
 
     const v7, 0x7f140517
 
     const v8, 0x7f080af9
 
-    invoke-static/range {v0 .. v8}, LE9/i;->addCustom(Ljava/util/ArrayList;Lp3/d;IIIIIII)V
+    const/16 v10, 0x9f
+
+    invoke-static/range {v0 .. v10}, LE9/i;->addCustom(Ljava/util/ArrayList;Lp3/d;IIIIIIIII)V
 
     # 5. CineStill 800T (Tungsten Night)
     sget-object v1, Lp3/d;->H3:Lp3/d;
@@ -1356,13 +1377,15 @@
 
     const v5, 0x7f080b96
 
-    const v6, 0x7f0808d2
+    const v6, 0x7f080217
 
     const v7, 0x7f14051b
 
     const v8, 0x7f080aff
 
-    invoke-static/range {v0 .. v8}, LE9/i;->addCustom(Ljava/util/ArrayList;Lp3/d;IIIIIII)V
+    const/16 v10, 0x90
+
+    invoke-static/range {v0 .. v10}, LE9/i;->addCustom(Ljava/util/ArrayList;Lp3/d;IIIIIIIII)V
 
     # 6. Classic Chrome (Fuji Film)
     sget-object v1, Lp3/d;->J3:Lp3/d;
@@ -1375,13 +1398,15 @@
 
     const v5, 0x7f080b91
 
-    const v6, 0x7f0808d2
+    const v6, 0x7f08021a
 
     const v7, 0x7f14050d
 
     const v8, 0x7f080aea
 
-    invoke-static/range {v0 .. v8}, LE9/i;->addCustom(Ljava/util/ArrayList;Lp3/d;IIIIIII)V
+    const/16 v10, 0x92
+
+    invoke-static/range {v0 .. v10}, LE9/i;->addCustom(Ljava/util/ArrayList;Lp3/d;IIIIIIIII)V
 
     return-void
 .end method
@@ -1454,6 +1479,8 @@
     goto :goto_0
 
     :cond_1
+
+    invoke-static {v0, v1}, LE9/i;->appendCustom(Ljava/util/ArrayList;I)V
 
     invoke-static {v0}, Lqv/q;->D(Ljava/util/List;)V
 

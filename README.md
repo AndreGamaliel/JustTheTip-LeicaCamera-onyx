@@ -8,17 +8,17 @@ KernelSU / KernelSU-Next / Magisk module porting **Xiaomi 17 Ultra (`nezha`) Lei
 
 ## Features & Patches
 
-### 1. Six Custom Calibrated `512×512` 3D LUTs in Leica Looks
-Appended directly after `LEICA BLU` in the Leica Looks strip (all 13 stock Leica Looks remain intact), with custom names and matching 2-line Leica-style tile badges:
+### 1. Six Custom Calibrated `512×512` 3D LUTs in Leica Looks (Photo & Video)
+Appended directly after `LEICA BLU` in both **Photo** and **Video** Leica Looks strips (all 13 stock Leica Looks remain intact), with native per-filter film grain & gentle vignette (preview + saved photos/video), custom names, custom `(i)` film-stock info descriptions, and matching 2-line Leica-style badges on both strip tiles and the bottom-right viewfinder pill:
 
-| Filter Name | Tile Badge | LUT File | Emulated Look |
-| :--- | :--- | :--- | :--- |
-| **Leica M3** | `LEICA / M3` | `luts/leica_m3.png` | Monopan 50 orthopanchromatic B&W (deep blacks, crisp midtone separation) |
-| **Leica M9** | `LEICA / M9` | `luts/leica_m9.png` | Kodak KAF-18500 CCD color science (rich reds, warm highlights, clean shadow punch) |
-| **Leica M10-R** | `LEICA / M10R` | `luts/leica_m10r.png` | Modern Leica CMOS rendering (balanced micro-contrast, natural skin tones) |
-| **Portra 400** | `FILM / P400` | `luts/portra_400.png` | Kodak Portra 400 (warm pastel highlights, smooth skin tones, subtle lifted shadows) |
-| **CineStill 800T** | `FILM / 800T` | `luts/cinestill_800t.png` | Tungsten night street film (cool cyan shadows, warm halation-inspired highlights) |
-| **Classic Chrome** | `FILM / CHRM` | `luts/classic_chrome.png` | Fujifilm Classic Chrome (muted documentary colors, deep shadow roll-off, rich blues) |
+| Filter Name | Tile & Pill Badge | Film Grain / Vignette | LUT File | Emulated Look |
+| :--- | :--- | :--- | :--- | :--- |
+| **Leica M3** | `LEICA / M3` | `0.42` / `0.25` | `luts/leica_m3.png` | Monopan 50 orthopanchromatic B&W (deep blacks, crisp midtones, silver-halide grain) |
+| **Leica M9** | `LEICA / M9` | `0.18` / `0.00` | `luts/leica_m9.png` | Kodak KAF-18500 CCD color science (rich reds, warm highlights, fine organic texture) |
+| **Leica M10-R** | `LEICA / M10R` | `0.00` / `0.00` | `luts/leica_m10r.png` | Modern Leica CMOS rendering (balanced micro-contrast, natural skin tones, clean digital) |
+| **Portra 400** | `FILM / P400` | `0.35` / `0.18` | `luts/portra_400.png` | Kodak Portra 400 (warm pastel highlights, smooth skin tones, 400-speed film grain) |
+| **CineStill 800T** | `FILM / 800T` | `0.55` / `0.25` | `luts/cinestill_800t.png` | Tungsten night street film (cool cyan shadows, warm highlights, ISO 800 street grain) |
+| **Classic Chrome** | `FILM / CHRM` | `0.28` / `0.15` | `luts/classic_chrome.png` | Fujifilm Classic Chrome (muted documentary colors, rich blues, fine documentary grain) |
 
 ### 2. HyperOS 3 Compatibility & Bug Fixes
 - **Native MIUI Gallery thumbnail fix:** Reverted AOSP Google Photos compatibility override so tapping the shutter thumbnail opens native `com.miui.gallery` (`from_MiuiCamera=true`).
@@ -52,7 +52,7 @@ To revert to stock HyperOS Camera at any time, simply disable or uninstall the m
 ## Credits & Disclaimer
 
 - **By:** `@penjualgorengan`
-- **Base APK & Credits:** `IRedDragonICY` (`Yasvara-Devices/android_vendor_xiaomi_onyx-miuicamera`), `PureCN` (watermark SELinux policy reference), and all upstream developers.
+- **Base APK & Credits:** `IRedDragonICY` (`Yasvara-Devices/android_vendor_xiaomi_onyx-miuicamera`) & `PureCN` (watermark SELinux policy reference).
 
 **Disclaimer:**
 - Full AI Build; Gemini Neon 4

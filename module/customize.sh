@@ -6,7 +6,7 @@ REPLACE="
 
 ui_print " "
 ui_print "=============================================="
-ui_print " Leica Camera 6.7.000500.0 (HyperOS 3 - r6)"
+ui_print " Leica Camera 6.7.000500.0 (HyperOS 3 - r7)"
 ui_print " + Leica M3 / M9 / M10-R / Portra 400 /"
 ui_print "   CineStill 800T / Classic Chrome 3D LUTs"
 ui_print "=============================================="
@@ -27,5 +27,5 @@ rm -rf /data/user/0/com.android.camera/files/video_watermarks 2>/dev/null || tru
 rm -rf /data/vendor/camera/watermarks 2>/dev/null || true
 rm -rf /data/user/0/com.android.camera/files/filter_resource/filter_table/* 2>/dev/null || true
 
-ui_print "- Done! Reboot to load Leica Camera 6.7 (r6)."
+ui_print "- Done! Reboot to load Leica Camera 6.7 (r7)."
 ui_print " "
