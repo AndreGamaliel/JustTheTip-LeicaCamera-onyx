@@ -1,0 +1,4 @@
+# Leica UI theming + ported-APK safe-check bypass
+ro.theme_leica=true
+ro.theme_customize=LCC
+camera.debug.safe.check.disable=true

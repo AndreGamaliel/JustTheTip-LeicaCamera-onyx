@@ -1,0 +1,26 @@
+# Changelog
+
+## `v6.7.000500.0-hos3-r6` (2026-12-22)
+- Wired all **6 custom calibrated 3D LUTs** (`Leica M3`, `Leica M9`, `Leica M10-R`, `Portra 400`, `CineStill 800T`, `Classic Chrome`) directly into the Leica Looks filter strip (`E9/i.smali` — `LeicaLooksFilterConfig`) right after `LEICA BLU`, keeping all 13 stock Leica Looks intact.
+- Added dynamic 2-line Leica-style tile badges (`LEICA / M3`, `LEICA / M9`, `LEICA / M10R`, `FILM / P400`, `FILM / 800T`, `FILM / CHRM`) in `G.smali`, `d.smali`, and `E9/e.smali`, plus custom filter titles in `S9/g.smali` and `E9/e.smali`.
+- Preserved `META-INF/services/*` during APK repacking and disabled APK Signature Scheme v4 (`.idsig`) so Android PackageManager cleanly loads the priv-app over overlayfs/NoMount.
+
+## `v6.7.000500.0-hos3-r5`
+- Generated and injected 6 custom calibrated `512×512` RGB 3D HaldCLUT PNGs (`leica_m3`, `leica_m9`, `leica_m10r`, `portra_400`, `cinestill_800t`, `classic_chrome`) into `res/raw/lut_*.png`.
+- Added offline guard for `cloud_filter_custom.json` (`Ei/q.smali`) and custom filter display name mapper (`d.smali`).
+
+## `v6.7.000500.0-hos3-r4`
+- Disabled non-functional `nezha`-only Leica Essential (M3/M9 HAL vendor-tag) UI (`Onyx.smali -> i5()Z = 0`).
+- Reverted non-stock `FRONT` QuickShot ZSL (`F8() -> "ULTRA_WIDE"`) and `front_mfnr` (`G7()Z = 0`) to clean up front camera preview/capture haze.
+
+## `v6.7.000500.0-hos3-r3`
+- Merged PureCN's 20 MiSys & HypSys AIDL SELinux rules (`priv_app` / `priv_app_36` ↔ `hal_misys_vendor_default` / `hypsys_ssi_default`) into `sepolicy.rule` — Leica watermarks work cleanly in SELinux Enforcing mode.
+
+## `v6.7.000500.0-hos3-r2`
+- Silenced Chinese R&D Toast (`权限受限，请联系研发`, `0x7f140ce3`) in `com/android/camera/a$c.smali`.
+- Added 7 SELinux audit-cleanup rules (`vendor_frc_prop`, `system_prop`, `migt_dev`, `vendor_camera_sensor_prop`).
+
+## `v6.7.000500.0-hos3-r1`
+- Initial HyperOS 3 KernelSU module packaging Xiaomi 17 Ultra (`nezha`) Leica MiuiCamera `6.7.000500.0` ported for POCO F7 (`onyx`).
+- Patched thumbnail gallery intent (`F1/i3.smali`, `bn/g.smali`) to open native `com.miui.gallery`.
+- Added `privapp-permissions-miuicamera.xml` and `.replace` whiteout so no CorePatch is required.
