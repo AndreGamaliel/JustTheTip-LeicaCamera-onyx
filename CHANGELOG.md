@@ -1,5 +1,19 @@
 # Changelog
 
+## `v6.7.000500.0-hos3-r9` (2026-12-24)
+- **Recalibrated all 6 custom `512×512` 3D LUTs** (both Photo `res/raw/` and Video `/odm/etc/camera/videofilter/`) against real camera/film reference samples and controlled POCO F7 (`Leica Authentic` & `Leica Vibrant`) test shots:
+  - **All 6 LUTs:** Added smooth film highlight shoulder roll-off so bright light sources (bulbs, street lamps, neon) stay tight without blooming.
+  - **Leica M3:** Lifted matte charcoal black floor (`~0.042`) preserving shadow texture, orthopanchromatic B&W contrast, creamy highlight roll-off, archival silver-gelatin warmth.
+  - **Leica M9:** Rich Kodak CCD cerulean-teal blues, warm golden-olive greens/wood, rosy-peachy skin tones & reds, crisp shadows.
+  - **Leica M10-R:** Deeper full-frame midtone weight (`gamma 1.07`), rich natural emerald/forest greens, clean neutral highlights & shadows.
+  - **Portra 400:** Airy lifted midtones, matte cool-sage shadow lift, pastel cyan-sky blues, soft terracotta reds, clean creamy whites.
+  - **CineStill 800T:** Replaced purple-blue shadows with authentic **cinema cyan-teal shadows**, emerald-teal foliage, protected rosy daylight skin tones, soft warm amber highlight glow.
+  - **Classic Chrome:** Restrained documentary saturation (`~0.74×`), hard deep Fuji shadows, dense muted terracotta/ochre reds & browns, slate-cyan blues, clean neutral whites.
+- **Auto-clear stale `/data/vendor/camera/lut_*.png` MIVI snapshot cache on upgrade** (`post-fs-data.sh`) so offline Photo shots immediately use the recalibrated LUTs after flashing.
+- **Dead-code cleanup from `r5` (`TODO_r9.md` resolved):**
+  - Reverted unused `Ei/q.smali` (`cloud_filter_not_custom.json`) back to stock.
+  - Removed unused `d.smali -> customNameForNameId` string mapper, freeing method reference headroom in `classes.dex`.
+
 ## `v6.7.000500.0-hos3-r8` (2026-12-22)
 - **Fixed Video mode black screen on `Leica M3`, `Leica M9`, and `Leica M10-R`:**
   - Remapped Video mode `tagUniqueFilterId` values in `E9/i.smali` from nonexistent `177`/`178`/`179` to valid native `/odm/etc/camera/videofilter/` HAL slots (`161` → `161_KP160.png`, `110` → `110_BlackGold.png`, `160` → `160_Vivid.png`; dropped unnecessary `Ii/q0.smali` patch).

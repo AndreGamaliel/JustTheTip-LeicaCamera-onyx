@@ -4,3 +4,4 @@
 *.keystore
 *.zip
 .DS_Store
+samples/

@@ -8,7 +8,7 @@ Base APK: `MiuiCamera.apk` (`6.7.000500.0`) from `Yasvara-Devices/android_vendor
 | :--- | :--- | :--- |
 | `classes.dex` | `F1/i3.smali` | Restore native `com.miui.gallery` intent when tapping camera thumbnail |
 | `classes.dex` | `com/android/camera/a$c.smali` | Silence Chinese R&D Toast (`0x7f140ce3`, `:pswitch_1` → `return-void`) |
-| `classes.dex` | `com/android/camera/fragment/d.smali` | Add `customNameForNameId` and `customNameForRes` filter display name mappers |
+| `classes.dex` | `com/android/camera/fragment/d.smali` | Add `customNameForRes` filter display name mapper |
 | `classes.dex` | `com/android/camera/fragment/G.smali` | Hook `EffectNameImageStyle.m()` to render crisp 2-line badges on custom Leica Looks tiles |
 | `classes.dex` | `com/android/camera/features/mode/capture/Z0.smali` | Hook viewfinder bottom-right pill icon to render matching 2-line badges (`LEICA M3`, `FILM 800T`, etc.) with Leica active tinting |
 | `classes.dex` | `p3/d.smali` | Attach per-filter `float[6]` native CandySDK film grain & soft vignette parameters to the 5 grained custom filters |
@@ -17,7 +17,6 @@ Base APK: `MiuiCamera.apk` (`6.7.000500.0`) from `Yasvara-Devices/android_vendor
 | `classes4.dex` | `S9/g.smali` | Resolve custom filter display names in above-strip title (`nt()`) & accessibility labels |
 | `classes4.dex` | `E9/e.smali` | Unified cached 2-line badge renderer (`getCustomBadgeBitmap`/`bindCustomBadge`/`customBadgeDrawable`) + custom `(i)` film-stock descriptions (`customDescForRes`) |
 | `classes4.dex` | `Dc/N.smali` | Hook secondary pill badge renderer to use `E9/e.customBadgeDrawable` |
-| `classes6.dex` | `Ei/q.smali` | Keep local `assets/cloudfilter/cloud_filter_custom.json` fallback offline |
 | `classes6.dex` | `com/xiaomi/camera/effect/EffectController.smali` | Enable native film grain (`K(I)Z`) and soft vignette (`J(I)Z`) for the custom film stocks |
 | `classes10.dex` | `bn/g.smali` | Restore native `com.miui.gallery` intent helper (`from_MiuiCamera=true`) |
 

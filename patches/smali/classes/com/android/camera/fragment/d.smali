@@ -155,17 +155,6 @@
 .method public static z(Landroid/view/View;Landroid/widget/TextView;Lcom/android/camera/data/data/b;Lcom/android/camera/fragment/d$d;)V
     .locals 2
 
-    iget-object v0, p2, Lcom/android/camera/data/data/b;->d:Ljava/lang/String;
-
-    invoke-static {v0}, Lcom/android/camera/fragment/d;->customNameForNameId(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    if-eqz v0, :jtt_keep_l
-
-    iput-object v0, p2, Lcom/android/camera/data/data/b;->l:Ljava/lang/String;
-
-    :jtt_keep_l
     iget-object v0, p2, Lcom/android/camera/data/data/b;->l:Ljava/lang/String;
 
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
@@ -692,95 +681,6 @@
     invoke-virtual {p1, v0}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
 
     return-void
-.end method
-
-
-.method public static customNameForNameId(Ljava/lang/String;)Ljava/lang/String;
-    .locals 1
-
-    if-eqz p0, :jtt_none
-
-    const-string v0, "color_effect_entry_monsoon"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :jtt_n1
-
-    const-string v0, "Leica M3"
-
-    return-object v0
-
-    :jtt_n1
-    const-string v0, "color_effect_entry_blackgold"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :jtt_n2
-
-    const-string v0, "Leica M9"
-
-    return-object v0
-
-    :jtt_n2
-    const-string v0, "color_effect_entry_vivid"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :jtt_n3
-
-    const-string v0, "Leica M10-R"
-
-    return-object v0
-
-    :jtt_n3
-    const-string v0, "cinematic_lut_color_effect_fbld"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :jtt_n4
-
-    const-string v0, "Portra 400"
-
-    return-object v0
-
-    :jtt_n4
-    const-string v0, "cinematic_lut_color_effect_rh"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :jtt_n5
-
-    const-string v0, "CineStill 800T"
-
-    return-object v0
-
-    :jtt_n5
-    const-string v0, "cinematic_lut_color_effect_tc"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :jtt_none
-
-    const-string v0, "Classic Chrome"
-
-    return-object v0
-
-    :jtt_none
-    const/4 v0, 0x0
-
-    return-object v0
 .end method
 
 .method public static customNameForRes(I)Ljava/lang/String;

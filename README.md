@@ -13,12 +13,12 @@ Appended directly after `LEICA BLU` in both **Photo** and **Video** Leica Looks 
 
 | Filter Name | Tile & Pill Badge | Film Grain / Vignette | LUT File | Emulated Look |
 | :--- | :--- | :--- | :--- | :--- |
-| **Leica M3** | `LEICA / M3` | `0.42` / `0.25` | `luts/leica_m3.png` | Monopan 50 orthopanchromatic B&W (deep blacks, crisp midtones, silver-halide grain) |
-| **Leica M9** | `LEICA / M9` | `0.18` / `0.00` | `luts/leica_m9.png` | Kodak KAF-18500 CCD color science (rich reds, warm highlights, fine organic texture) |
-| **Leica M10-R** | `LEICA / M10R` | `0.00` / `0.00` | `luts/leica_m10r.png` | Modern Leica CMOS rendering (balanced micro-contrast, natural skin tones, clean digital) |
-| **Portra 400** | `FILM / P400` | `0.35` / `0.18` | `luts/portra_400.png` | Kodak Portra 400 (warm pastel highlights, smooth skin tones, 400-speed film grain) |
-| **CineStill 800T** | `FILM / 800T` | `0.55` / `0.25` | `luts/cinestill_800t.png` | Tungsten night street film (cool cyan shadows, warm highlights, ISO 800 street grain) |
-| **Classic Chrome** | `FILM / CHRM` | `0.28` / `0.15` | `luts/classic_chrome.png` | Fujifilm Classic Chrome (muted documentary colors, rich blues, fine documentary grain) |
+| **Leica M3** | `LEICA / M3` | `0.42` / `0.25` | `luts/leica_m3.png` | Silver-gelatin analog B&W (matte charcoal blacks, orthopanchromatic contrast, creamy highlight roll-off) |
+| **Leica M9** | `LEICA / M9` | `0.18` / `0.00` | `luts/leica_m9.png` | Kodak KAF-18500 CCD (cerulean-teal blues, warm olive-gold foliage, rosy-luminous skin tones) |
+| **Leica M10-R** | `LEICA / M10R` | `0.00` / `0.00` | `luts/leica_m10r.png` | Modern Leica full-frame CMOS (grounded tonal weight, natural emerald greens, clean neutral highlights) |
+| **Portra 400** | `FILM / P400` | `0.35` / `0.18` | `luts/portra_400.png` | Kodak Portra 400 (airy pastel highlights, matte sage-lifted shadows, pastel sky blues, soft skin tones) |
+| **CineStill 800T** | `FILM / 800T` | `0.55` / `0.25` | `luts/cinestill_800t.png` | Tungsten cinema stock (cyan-teal shadows, emerald-teal greens, protected rosy skin, warm amber glow) |
+| **Classic Chrome** | `FILM / CHRM` | `0.28` / `0.15` | `luts/classic_chrome.png` | Fujifilm Classic Chrome (restrained documentary saturation, deep Fuji shadows, terracotta reds, slate-cyan blues) |
 
 ### 2. HyperOS 3 Compatibility & Bug Fixes
 - **Native MIUI Gallery thumbnail fix:** Reverted AOSP Google Photos compatibility override so tapping the shutter thumbnail opens native `com.miui.gallery` (`from_MiuiCamera=true`).
