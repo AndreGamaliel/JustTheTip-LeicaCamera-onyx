@@ -1,5 +1,21 @@
 # Changelog
 
+## `v6.8.003520.2-hos3-r10` (2026-12-25)
+- **Rebased onto Leica MiuiCamera `6.8.003520.2`** (`versionCode=680035202`, Android 16 & Android 17 / HyperOS 4 compatible):
+  - Brings upstream 4K60 realtime filters, 120Hz UI unlock, live watermark preview, direct MiSys POSIX I/O, and natively silenced Chinese R&D Toast.
+  - Preserves **100% of our recalibrated `r9` 3D LUTs** across Photo (`res/raw/`), Video (`/system/odm/etc/camera/videofilter/`), 2-line tile & viewfinder pill badges, custom `(i)` info descriptions, and native CandySDK film grain / soft vignette.
+  - Bridged `6.8`'s native **Leica Essential (`M3` / `M9` / `M10-R`)** directly to our recalibrated `M3`, `M9`, and `M10-R` 3D LUTs (`Camera2Module.smali`).
+  - Restored native **HyperOS MIUI Gallery** thumbnail intent (`E1/M3.smali` → `com.miui.gallery`, `from_MiuiCamera=true`).
+- **Photo Processing Upgrades:**
+  - **99% Default `HIGH` JPEG Quality (`E1/F3.smali`):** Bumped default `HIGH` JPEG quality from `96%/95%` to `99%` (`0x63`).
+  - **CandySDK GPU Micro-Sharpening (`EffectController.L()`):** Enabled native GPU micro-sharpening on **Leica M10-R** (`0x45`) and **Leica M9** (`0x4c`).
+  - **Xiaomi 17 Ultra Custom Photographic Style (`system.prop`):** Enabled `camera.feature.styleVersion=2` unlocking the 2D Color/Tone Palette, 8 live GPU parameters, and custom presets (`+`) on both live viewfinder and saved photos.
+- **HyperOS 4 (Android 17) & Magisk/KSU Compatibility Hardening:**
+  - Added `priv_app_37` alongside `priv_app` & `priv_app_36` in `sepolicy.rule`.
+  - Moved Video HAL LUT overlay from `module/odm/` → `module/system/odm/` so both Magisk and KernelSU/NoMount mount it cleanly.
+  - Added explicit `u:object_r:system_file:s0` contexts in `customize.sh` and automatic `/data/vendor/camera/lut_*.png` cache cleanup on install/upgrade/uninstall.
+- **Automated GitHub Actions CI/CD:** Added `.github/workflows/build.yml` to fetch the SHA-256-verified base APK, apply all Smali + LUT patches, sign with v1/v2/v3 (v4 disabled), run full integrity verification, package the module zip, and publish GitHub Releases automatically.
+
 ## `v6.7.000500.0-hos3-r9` (2026-12-24)
 - **Recalibrated all 6 custom `512×512` 3D LUTs** (both Photo `res/raw/` and Video `/odm/etc/camera/videofilter/`) against real camera/film reference samples and controlled POCO F7 (`Leica Authentic` & `Leica Vibrant`) test shots:
   - **All 6 LUTs:** Added smooth film highlight shoulder roll-off so bright light sources (bulbs, street lamps, neon) stay tight without blooming.

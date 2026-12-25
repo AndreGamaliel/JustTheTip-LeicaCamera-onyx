@@ -1,6 +1,6 @@
-# Leica Camera 6.7 (`v6.7.000500.0`) for POCO F7 (`onyx`) — HyperOS 3
+# Leica Camera 6.8 (`v6.8.003520.2`) for POCO F7 (`onyx`) — HyperOS 3 / 4
 
-KernelSU / KernelSU-Next / Magisk module porting **Xiaomi 17 Ultra (`nezha`) Leica MiuiCamera `6.7.000500.0`** to **POCO F7 (`onyx`, SM8735)** running **HyperOS 3 (Android 16)** — complete with **6 custom calibrated 3D film/Leica LUTs** wired directly into the Leica Looks filter strip, native MIUI Gallery support, working Leica watermarks in SELinux Enforcing mode, and zero CorePatch requirement.
+KernelSU / KernelSU-Next / Magisk module porting **Leica MiuiCamera `6.8.003520.2`** to **POCO F7 (`onyx`, SM8735)** running **HyperOS 3 (Android 16)** and **HyperOS 4 (Android 17)** — complete with **6 recalibrated 3D film/Leica LUTs** wired across Leica Looks (Photo & Video) and Leica Essential (`M3`/`M9`/`M10-R`), **99% JPEG quality**, **Custom Photographic Style**, native MIUI Gallery support, working Leica watermarks in SELinux Enforcing mode, and automated GitHub Actions builds.
 
 > **Download flashable module `.zip` from the [Releases](https://github.com/AndreGamaliel/JustTheTip-LeicaCamera-onyx/releases) page.**
 
@@ -8,25 +8,29 @@ KernelSU / KernelSU-Next / Magisk module porting **Xiaomi 17 Ultra (`nezha`) Lei
 
 ## Features & Patches
 
-### 1. Six Custom Calibrated `512×512` 3D LUTs in Leica Looks (Photo & Video)
-Appended directly after `LEICA BLU` in both **Photo** and **Video** Leica Looks strips (all 13 stock Leica Looks remain intact), backed by both in-APK `res/raw/` Photo LUTs and `/odm/etc/camera/videofilter/` Video HAL LUT overlays, with native per-filter film grain & gentle vignette (preview + saved photos/video), custom names, custom `(i)` film-stock info descriptions, and matching 2-line Leica-style badges on both strip tiles and the bottom-right viewfinder pill:
+### 1. Rebased on Leica MiuiCamera `6.8.003520.2`
+- **Android 16 & Android 17 compatible** (`versionCode=680035202`), plus cross-ROM hardening (`system/odm/` layout for both Magisk & KernelSU/NoMount, explicit SELinux contexts, `priv_app_37` SELinux rules).
+- **4K60 realtime filters**, **120Hz UI unlock**, **live watermark preview**, **direct MiSys POSIX I/O**, and natively silenced Chinese R&D Toast.
 
-| Filter Name | Tile & Pill Badge | Film Grain / Vignette | LUT File | Emulated Look |
+### 2. Six Recalibrated `512×512` 3D LUTs (Photo, Video & Leica Essential)
+Appended directly after `LEICA BLU` in both **Photo** and **Video** Leica Looks strips (all 13 stock Leica Looks remain intact), backed by both in-APK `res/raw/` Photo LUTs and `/system/odm/etc/camera/videofilter/` Video HAL LUT overlays, with native CandySDK film grain, gentle vignette, micro-sharpening, custom names, custom `(i)` film-stock descriptions, and matching 2-line Leica-style badges on strip tiles & the bottom-right viewfinder pill. Native **Leica Essential (`M3` / `M9` / `M10-R`)** is also bridged directly to our recalibrated LUTs:
+
+| Filter Name | Tile & Pill Badge | Grain / Vignette / Sharpen | LUT File | Emulated Look |
 | :--- | :--- | :--- | :--- | :--- |
-| **Leica M3** | `LEICA / M3` | `0.42` / `0.25` | `luts/leica_m3.png` | Silver-gelatin analog B&W (matte charcoal blacks, orthopanchromatic contrast, creamy highlight roll-off) |
-| **Leica M9** | `LEICA / M9` | `0.18` / `0.00` | `luts/leica_m9.png` | Kodak KAF-18500 CCD (cerulean-teal blues, warm olive-gold foliage, rosy-luminous skin tones) |
-| **Leica M10-R** | `LEICA / M10R` | `0.00` / `0.00` | `luts/leica_m10r.png` | Modern Leica full-frame CMOS (grounded tonal weight, natural emerald greens, clean neutral highlights) |
-| **Portra 400** | `FILM / P400` | `0.35` / `0.18` | `luts/portra_400.png` | Kodak Portra 400 (airy pastel highlights, matte sage-lifted shadows, pastel sky blues, soft skin tones) |
-| **CineStill 800T** | `FILM / 800T` | `0.55` / `0.25` | `luts/cinestill_800t.png` | Tungsten cinema stock (cyan-teal shadows, emerald-teal greens, protected rosy skin, warm amber glow) |
-| **Classic Chrome** | `FILM / CHRM` | `0.28` / `0.15` | `luts/classic_chrome.png` | Fujifilm Classic Chrome (restrained documentary saturation, deep Fuji shadows, terracotta reds, slate-cyan blues) |
+| **Leica M3** | `LEICA / M3` | `0.42` / `0.25` / off | `luts/leica_m3.png` | Silver-gelatin analog B&W (matte charcoal blacks, orthopanchromatic contrast, creamy highlight roll-off) |
+| **Leica M9** | `LEICA / M9` | `0.18` / `0.00` / **on** | `luts/leica_m9.png` | Kodak KAF-18500 CCD (cerulean-teal blues, warm olive-gold foliage, rosy-luminous skin tones, crisp micro-contrast) |
+| **Leica M10-R** | `LEICA / M10R` | `0.00` / `0.00` / **on** | `luts/leica_m10r.png` | Modern Leica full-frame CMOS (grounded tonal weight, natural emerald greens, crisp grain-free clarity) |
+| **Portra 400** | `FILM / P400` | `0.35` / `0.18` / off | `luts/portra_400.png` | Kodak Portra 400 (airy pastel highlights, matte sage-lifted shadows, pastel sky blues, soft skin tones) |
+| **CineStill 800T** | `FILM / 800T` | `0.55` / `0.25` / off | `luts/cinestill_800t.png` | Tungsten cinema stock (cyan-teal shadows, emerald-teal greens, protected rosy skin, warm amber glow) |
+| **Classic Chrome** | `FILM / CHRM` | `0.28` / `0.15` / off | `luts/classic_chrome.png` | Fujifilm Classic Chrome (restrained documentary saturation, deep Fuji shadows, terracotta reds, slate-cyan blues) |
 
-### 2. HyperOS 3 Compatibility & Bug Fixes
-- **Native MIUI Gallery thumbnail fix:** Reverted AOSP Google Photos compatibility override so tapping the shutter thumbnail opens native `com.miui.gallery` (`from_MiuiCamera=true`).
-- **Working Leica Watermarks in SELinux Enforcing:** Includes full MiSys & HypSys AIDL SELinux policy rules (`sepolicy.rule`) plus benign camera property & `migt_dev` audit cleanup for zero `avc: denied` spam.
-- **Silenced Chinese R&D Toast:** Patched `权限受限，请联系研发` (`0x7f140ce3`) launch popup cleanly.
-- **Disabled non-functional Leica Essential M3/M9 HAL toggle:** Removed broken `nezha`-only HAL vendor-tag UI (`Onyx.smali -> i5()Z = 0`) and replaced it with working GPU-rendered 3D LUT emulations in Leica Looks.
-- **Front camera pipeline cleanup:** Reverted non-stock `FRONT` QuickShot ZSL and `front_mfnr` overrides to match `onyx`'s stock front camera ISP behavior.
-- **No CorePatch required:** Self-contained `privapp-permissions-miuicamera.xml`, clean `.replace` whiteout hiding stale stock `oat/`, and v1/v2/v3 APK signing (v4 `.idsig` disabled for overlayfs/NoMount compatibility).
+### 3. Photo Processing & HyperOS Upgrades (`r10`)
+- **99% JPEG Quality (`E1/F3.smali`):** Raised default `HIGH` JPEG compression quality from `96%/95%` to `99%` (`0x63`) for cleaner fine textures and less compression ringing.
+- **Custom Photographic Style (`camera.feature.styleVersion=2`):** Unlocks Xiaomi 17 Ultra's live 2D Color/Tone Palette, 8 real-time GPU parameters, and custom preset saving (`+`) on both live viewfinder and saved JPEGs.
+- **CandySDK GPU Micro-Sharpening (`EffectController.L()`):** Enabled subtle native GPU sharpening on **Leica M10-R** and **Leica M9**.
+- **Native MIUI Gallery thumbnail fix (`E1/M3.smali`):** Restored native `com.miui.gallery` (`from_MiuiCamera=true`) when tapping the shutter thumbnail.
+- **Working Leica Watermarks in SELinux Enforcing:** Full MiSys & HypSys AIDL SELinux rules for `priv_app`, `priv_app_36` (Android 16), and `priv_app_37` (Android 17), plus audit-spam cleanup.
+- **No CorePatch required:** Self-contained `privapp-permissions-miuicamera.xml`, clean `.replace` whiteout hiding stale stock `oat/`, 16 KB page alignment (`zipalign -P 16`), and v1/v2/v3 signing (v4 `.idsig` disabled).
 
 ---
 
@@ -35,24 +39,25 @@ Appended directly after `LEICA BLU` in both **Photo** and **Video** Leica Looks 
 1. Download the latest `JustTheTip-LeicaCamera-onyx-HOS3-*.zip` from [Releases](https://github.com/AndreGamaliel/JustTheTip-LeicaCamera-onyx/releases).
 2. Flash in **KernelSU-Next** / **KernelSU** / **Magisk** (tested with KernelSU-Next + NoMount v2.4).
 3. Reboot your device.
-4. Open **Camera → Photo → tap `LEICA STD` (bottom-right)** and scroll past `LEICA BLU` to use the 6 custom filters.
+4. Open **Camera → Photo → tap `LEICA STD` (bottom-right)** and scroll past `LEICA BLU` to use the 6 custom filters, or tap the **Style** icon to try Custom Photographic Style.
 
-To revert to stock HyperOS Camera at any time, simply disable or uninstall the module and reboot (`uninstall.sh` automatically clears stale package & watermark caches).
+To revert to stock HyperOS Camera at any time, disable or uninstall the module and reboot (`uninstall.sh` automatically clears stale package, watermark, and LUT caches).
 
 ---
 
 ## Repository Layout
 
-- [`module/`](module/) — Complete KernelSU/Magisk module overlay, SELinux rules, permissions, and installer scripts (`MiuiCamera.apk` binary is shipped in [Releases](https://github.com/AndreGamaliel/JustTheTip-LeicaCamera-onyx/releases)).
-- [`luts/`](luts/) — All 6 calibrated `512×512` RGB HaldCLUT PNG files (Xiaomi's 8×8 grid of 64×64 tiles).
-- [`patches/`](patches/) — All patched Smali classes across `classes.dex`, `classes4.dex`, `classes6.dex`, and `classes10.dex` with documentation.
+- [`.github/workflows/build.yml`](.github/workflows/build.yml) — Automated GitHub Actions pipeline that fetches the verified upstream base APK, applies all Smali + LUT patches, signs, runs full static integrity checks, packages the flashable zip, and publishes GitHub Releases.
+- [`module/`](module/) — Complete KernelSU/Magisk module overlay, SELinux rules, permissions, Video HAL LUT overlays (`system/odm/`), and installer scripts.
+- [`luts/`](luts/) — All 6 recalibrated `512×512` RGB HaldCLUT PNG files (Xiaomi's 8×8 grid of 64×64 tiles).
+- [`patches/`](patches/) — All 12 patched Smali classes across `classes.dex`, `classes3.dex`, and `classes5.dex` with documentation.
 
 ---
 
 ## Credits & Disclaimer
 
 - **By:** `@penjualgorengan`
-- **Base APK & Credits:** `IRedDragonICY` (`Yasvara-Devices/android_vendor_xiaomi_onyx-miuicamera`) & `PureCN` (watermark SELinux policy reference).
+- **Credits:** `IRedDragonICY` & `PureCN`
 
 **Disclaimer:**
 - Full AI Build; Gemini Neon 4

@@ -1,6 +1,6 @@
 id=justthetip_leica_camera
-name=Leica Camera 6.7 (HyperOS 3 - POCO F7 onyx)
-version=v6.7.000500.0-hos3-r9
-versionCode=670005008
+name=Leica Camera 6.8 (HyperOS 3/4 - POCO F7 onyx)
+version=v6.8.003520.2-hos3-r10
+versionCode=680035202
 author=IRedDragonICY / @penjualgorengan
-description=Xiaomi 17 Ultra (nezha) Leica MiuiCamera 6.7.000500.0 for POCO F7 (onyx) on HyperOS 3: 6 custom film/Leica LUTs (Photo + Video) with native film grain, custom info descriptions, native MIUI Gallery, watermark SELinux fix, silenced R&D Toast.
+description=Leica MiuiCamera 6.8.003520.2 for POCO F7 (onyx) on HyperOS 3/4: 6 recalibrated film/Leica LUTs (Photo + Video + Leica Essential) with film grain & M9/M10-R sharpening, 99% JPEG quality, Custom Photographic Style, native MIUI Gallery, watermark SELinux fix.

@@ -1,0 +1,377 @@
+name: Build Leica Camera Module
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Create or update GitHub Release with built module zip"
+        type: boolean
+        default: true
+      release_tag:
+        description: "Optional GitHub Release tag override (defaults to version in module/module.prop)"
+        type: string
+        default: ""
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+env:
+  BASE_APK_URL: "https://media.githubusercontent.com/media/Yasvara-Devices/android_vendor_xiaomi_onyx-miuicamera/049cd98/proprietary/system/priv-app/MiuiCamera/MiuiCamera.apk"
+  BASE_APK_SHA256: "429ee43cc2fd3908e80986339564dd3cf330c1c3cc5b4a3d8a29012dfa7b149a"
+  APKTOOL_URL: "https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar"
+
+jobs:
+  build:
+    name: Build & Verify MiuiCamera 6.8 Module
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Read module metadata
+        id: meta
+        run: |
+          set -euo pipefail
+          VERSION=$(grep '^version=' module/module.prop | cut -d= -f2-)
+          VCODE=$(grep '^versionCode=' module/module.prop | cut -d= -f2-)
+          if [ "${{ github.event_name }}" = "push" ]; then
+            TAG="${GITHUB_REF_NAME}"
+            PUBLISH="true"
+          else
+            TAG="${{ inputs.release_tag }}"
+            if [ -z "$TAG" ]; then
+              TAG="$VERSION"
+            fi
+            PUBLISH="${{ inputs.publish_release }}"
+          fi
+          ZIP_NAME="JustTheTip-LeicaCamera-onyx-HOS3-${VERSION}.zip"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "vcode=$VCODE" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "publish=$PUBLISH" >> "$GITHUB_OUTPUT"
+          echo "zip_name=$ZIP_NAME" >> "$GITHUB_OUTPUT"
+          echo "Building version=$VERSION (versionCode=$VCODE), tag=$TAG, publish=$PUBLISH"
+
+      - name: Setup build tools (Java, Android Build-Tools, Apktool 3.0.3)
+        id: tools
+        run: |
+          set -euo pipefail
+          java -version
+          mkdir -p "$RUNNER_TEMP/tools" "$RUNNER_TEMP/work"
+
+          # Locate preinstalled Android build-tools (zipalign + apksigner)
+          BT_DIR=""
+          if [ -n "${ANDROID_HOME:-}" ] && [ -d "$ANDROID_HOME/build-tools" ]; then
+            BT_DIR=$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -mindepth 1 -type d | sort -V | tail -n 1 || true)
+          fi
+          if [ -z "$BT_DIR" ] || [ ! -x "$BT_DIR/apksigner" ] || [ ! -x "$BT_DIR/zipalign" ]; then
+            echo "Installing Android build-tools;35.0.0..."
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0" >/dev/null
+            BT_DIR="$ANDROID_HOME/build-tools/35.0.0"
+          fi
+          echo "bt_dir=$BT_DIR" >> "$GITHUB_OUTPUT"
+          echo "Using build-tools: $BT_DIR"
+
+          # Download Apktool 3.0.3
+          curl -fL --retry 3 --retry-delay 5 -o "$RUNNER_TEMP/tools/apktool.jar" "$APKTOOL_URL"
+          java -jar "$RUNNER_TEMP/tools/apktool.jar" --version
+
+      - name: Fetch and verify base MiuiCamera 6.8 APK
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 5 -o "$RUNNER_TEMP/work/base.apk" "$BASE_APK_URL"
+          echo "${BASE_APK_SHA256}  $RUNNER_TEMP/work/base.apk" | sha256sum -c -
+          ls -lh "$RUNNER_TEMP/work/base.apk"
+
+      - name: Patch classes.dex, classes3.dex, and classes5.dex
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/work"
+          APKTOOL="$RUNNER_TEMP/tools/apktool.jar"
+
+          # Wrap each target DEX into a minimal APK for fast targeted apktool d/b
+          python3 - "$WORK" <<'PY'
+          import sys, zipfile, pathlib
+          work = pathlib.Path(sys.argv[1])
+          with zipfile.ZipFile(work / "base.apk", "r") as src:
+              manifest = src.read("AndroidManifest.xml")
+              for tag, dex_name in [("c1", "classes.dex"), ("c3", "classes3.dex"), ("c5", "classes5.dex")]:
+                  with zipfile.ZipFile(work / f"wrap_{tag}.apk", "w", zipfile.ZIP_STORED) as dst:
+                      dst.writestr("AndroidManifest.xml", manifest)
+                      dst.writestr("classes.dex", src.read(dex_name))
+          print("Created mini-APK wrappers for c1, c3, c5")
+          PY
+
+          # Disassemble all 3 target DEXes in parallel
+          java -Xmx3g -jar "$APKTOOL" d -r -f "$WORK/wrap_c1.apk" -o "$WORK/out_c1" &
+          P1=$!
+          java -Xmx3g -jar "$APKTOOL" d -r -f "$WORK/wrap_c3.apk" -o "$WORK/out_c3" &
+          P3=$!
+          java -Xmx3g -jar "$APKTOOL" d -r -f "$WORK/wrap_c5.apk" -o "$WORK/out_c5" &
+          P5=$!
+          wait "$P1" "$P3" "$P5"
+
+          # Overlay patched Smali files (fail fast if any target class is missing in base DEX)
+          overlay_dir() {
+            local src_root="$1" dst_root="$2"
+            local count=0
+            while IFS= read -r -d '' file; do
+              local rel="${file#"$src_root/"}"
+              local target="$dst_root/$rel"
+              if [ ! -f "$target" ]; then
+                echo "ERROR: Target Smali file missing in base DEX: $target"
+                exit 1
+              fi
+              cp "$file" "$target"
+              echo "Patched: $rel"
+              count=$((count + 1))
+            done < <(find "$src_root" -type f -name '*.smali' -print0 | sort -z)
+            echo "Applied $count Smali patches from $src_root"
+          }
+
+          overlay_dir "patches/smali/classes"  "$WORK/out_c1/smali"
+          overlay_dir "patches/smali/classes3" "$WORK/out_c3/smali"
+          overlay_dir "patches/smali/classes5" "$WORK/out_c5/smali"
+
+          # Reassemble all 3 modified DEXes in parallel
+          java -Xmx3g -jar "$APKTOOL" b -f "$WORK/out_c1" -o "$WORK/out_c1_rebuilt.apk" &
+          B1=$!
+          java -Xmx3g -jar "$APKTOOL" b -f "$WORK/out_c3" -o "$WORK/out_c3_rebuilt.apk" &
+          B3=$!
+          java -Xmx3g -jar "$APKTOOL" b -f "$WORK/out_c5" -o "$WORK/out_c5_rebuilt.apk" &
+          B5=$!
+          wait "$B1" "$B3" "$B5"
+
+      - name: Repack APK with patched DEXes and recalibrated 3D LUTs
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/work"
+          STAGE="$WORK/stage"
+          mkdir -p "$STAGE/res/raw"
+
+          # Extract rebuilt DEXes
+          unzip -p "$WORK/out_c1_rebuilt.apk" classes.dex > "$STAGE/classes.dex"
+          unzip -p "$WORK/out_c3_rebuilt.apk" classes.dex > "$STAGE/classes3.dex"
+          unzip -p "$WORK/out_c5_rebuilt.apk" classes.dex > "$STAGE/classes5.dex"
+
+          # Stage all 8 recalibrated Photo 3D LUT PNG slots
+          cp luts/leica_m3.png       "$STAGE/res/raw/lut_normal_p_160nc.png"
+          cp luts/leica_m9.png       "$STAGE/res/raw/lut_normal_blackgold.png"
+          cp luts/leica_m9.png       "$STAGE/res/raw/lut_video_blackgold.png"
+          cp luts/leica_m10r.png     "$STAGE/res/raw/lut_normal_lively.png"
+          cp luts/portra_400.png     "$STAGE/res/raw/lut_normal_flower_dream.png"
+          cp luts/portra_400.png     "$STAGE/res/raw/lut_effect_fbld.png"
+          cp luts/cinestill_800t.png "$STAGE/res/raw/lut_effect_rh.png"
+          cp luts/classic_chrome.png "$STAGE/res/raw/lut_effect_tc.png"
+
+          # Copy base APK and strip ONLY old signature entries (keep META-INF/services/* intact!)
+          cp "$WORK/base.apk" "$WORK/patched.apk"
+          zip -d "$WORK/patched.apk" \
+            "META-INF/MANIFEST.MF" \
+            "META-INF/*.SF" \
+            "META-INF/*.RSA" \
+            "META-INF/*.DSA" \
+            "META-INF/*.EC" || true
+
+          # Inject rebuilt DEXes & LUT PNGs uncompressed (-0)
+          (cd "$STAGE" && zip -0 -u "$WORK/patched.apk" \
+            classes.dex classes3.dex classes5.dex \
+            res/raw/lut_normal_p_160nc.png \
+            res/raw/lut_normal_blackgold.png \
+            res/raw/lut_video_blackgold.png \
+            res/raw/lut_normal_lively.png \
+            res/raw/lut_normal_flower_dream.png \
+            res/raw/lut_effect_fbld.png \
+            res/raw/lut_effect_rh.png \
+            res/raw/lut_effect_tc.png)
+
+          # 16 KB page alignment
+          "${{ steps.tools.outputs.bt_dir }}/zipalign" -P 16 -f 4 "$WORK/patched.apk" "$WORK/aligned.apk"
+
+      - name: Sign APK (v1 + v2 + v3, v4 disabled)
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/work"
+          KS="$RUNNER_TEMP/release.jks"
+          trap 'rm -f "$KS"' EXIT
+
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$KEYSTORE_ALIAS" ] || [ -z "$KEYSTORE_PASS" ]; then
+            echo "ERROR: Missing signing secrets (KEYSTORE_B64, KEYSTORE_ALIAS, KEYSTORE_PASS)"
+            exit 1
+          fi
+
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$KS"
+          "${{ steps.tools.outputs.bt_dir }}/apksigner" sign \
+            --ks "$KS" \
+            --ks-key-alias "$KEYSTORE_ALIAS" \
+            --ks-pass "env:KEYSTORE_PASS" \
+            --key-pass "env:KEYSTORE_PASS" \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --v4-signing-enabled false \
+            --out "$WORK/MiuiCamera.apk" \
+            "$WORK/aligned.apk"
+
+          rm -f "$WORK/MiuiCamera.apk.idsig"
+
+      - name: Verify APK, DEXes, LUTs, and module scripts
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/work"
+          APK="$WORK/MiuiCamera.apk"
+
+          echo "=== 1. apksigner verify ==="
+          VERIFY_OUT=$("${{ steps.tools.outputs.bt_dir }}/apksigner" verify --verbose --print-certs "$APK")
+          echo "$VERIFY_OUT"
+          echo "$VERIFY_OUT" | grep -q "Verified using v1 scheme (JAR signing): true"
+          echo "$VERIFY_OUT" | grep -q "Verified using v2 scheme (APK Signature Scheme v2): true"
+          echo "$VERIFY_OUT" | grep -q "Verified using v3 scheme (APK Signature Scheme v3): true"
+          echo "$VERIFY_OUT" | grep -q "Verified using v4 scheme (APK Signature Scheme v4): false"
+
+          echo "=== 2. zipalign -c -P 16 ==="
+          "${{ steps.tools.outputs.bt_dir }}/zipalign" -c -P 16 4 "$APK"
+
+          echo "=== 3. Shell script syntax check ==="
+          sh -n module/customize.sh module/post-fs-data.sh module/uninstall.sh
+
+          echo "=== 4. Deep APK & LUT integrity check ==="
+          python3 - "$APK" <<'PY'
+          import sys, zipfile, struct, hashlib, pathlib
+
+          apk_path = pathlib.Path(sys.argv[1])
+          repo = pathlib.Path(".")
+
+          with zipfile.ZipFile(apk_path, "r") as z:
+              names = z.namelist()
+              services = [n for n in names if n.startswith("META-INF/services/")]
+              idsigs = [n for n in names if n.endswith(".idsig")]
+              assert len(services) == 6, f"Expected 6 META-INF/services/*, found {len(services)}: {services}"
+              assert len(idsigs) == 0, f"Unexpected .idsig files: {idsigs}"
+              print(f"META-INF/services OK ({len(services)} files), .idsig OK (0)")
+
+              # Verify all DEXes stored uncompressed and <= 65536 methods
+              dex_names = sorted(n for n in names if n.startswith("classes") and n.endswith(".dex"))
+              for dn in dex_names:
+                  info = z.getinfo(dn)
+                  assert info.compress_type == zipfile.ZIP_STORED, f"{dn} is compressed!"
+                  data = z.read(dn)
+                  methods, = struct.unpack_from("<I", data, 88)
+                  assert methods <= 65536, f"{dn} exceeds 64K methods: {methods}"
+                  print(f"DEX OK: {dn} ({len(data):,} bytes, {methods}/65536 methods, STORED)")
+
+              # Verify all 8 Photo LUTs stored uncompressed and byte-identical to luts/*.png
+              photo_luts = {
+                  "res/raw/lut_normal_p_160nc.png": "luts/leica_m3.png",
+                  "res/raw/lut_normal_blackgold.png": "luts/leica_m9.png",
+                  "res/raw/lut_video_blackgold.png": "luts/leica_m9.png",
+                  "res/raw/lut_normal_lively.png": "luts/leica_m10r.png",
+                  "res/raw/lut_normal_flower_dream.png": "luts/portra_400.png",
+                  "res/raw/lut_effect_fbld.png": "luts/portra_400.png",
+                  "res/raw/lut_effect_rh.png": "luts/cinestill_800t.png",
+                  "res/raw/lut_effect_tc.png": "luts/classic_chrome.png",
+              }
+              for apk_entry, src_file in photo_luts.items():
+                  info = z.getinfo(apk_entry)
+                  assert info.compress_type == zipfile.ZIP_STORED, f"{apk_entry} is compressed!"
+                  h_apk = hashlib.sha256(z.read(apk_entry)).hexdigest()
+                  h_src = hashlib.sha256((repo / src_file).read_bytes()).hexdigest()
+                  assert h_apk == h_src, f"SHA256 mismatch on {apk_entry} vs {src_file}"
+                  print(f"Photo LUT OK: {apk_entry} == {src_file} ({h_apk[:12]})")
+
+          # Verify all 6 Video HAL LUT overlays match luts/*.png
+          video_luts = {
+              "module/system/odm/etc/camera/videofilter/161_KP160.png": "luts/leica_m3.png",
+              "module/system/odm/etc/camera/videofilter/110_BlackGold.png": "luts/leica_m9.png",
+              "module/system/odm/etc/camera/videofilter/160_Vivid.png": "luts/leica_m10r.png",
+              "module/system/odm/etc/camera/videofilter/159_Flowers.png": "luts/portra_400.png",
+              "module/system/odm/etc/camera/videofilter/144_RedHero.png": "luts/cinestill_800t.png",
+              "module/system/odm/etc/camera/videofilter/146_TactileGreen.png": "luts/classic_chrome.png",
+          }
+          for odm_file, src_file in video_luts.items():
+              h_odm = hashlib.sha256((repo / odm_file).read_bytes()).hexdigest()
+              h_src = hashlib.sha256((repo / src_file).read_bytes()).hexdigest()
+              assert h_odm == h_src, f"SHA256 mismatch on {odm_file} vs {src_file}"
+              print(f"Video LUT OK: {odm_file} == {src_file} ({h_odm[:12]})")
+
+          print("ALL INTEGRITY CHECKS PASSED!")
+          PY
+
+      - name: Package flashable KernelSU / Magisk module zip
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/work"
+          PKG="$WORK/pkg"
+          OUT="$WORK/dist"
+          ZIP_NAME="${{ steps.meta.outputs.zip_name }}"
+
+          mkdir -p "$PKG" "$OUT"
+          cp -a module/. "$PKG/"
+          mkdir -p "$PKG/system/product/priv-app/MiuiCamera"
+          cp "$WORK/MiuiCamera.apk" "$PKG/system/product/priv-app/MiuiCamera/MiuiCamera.apk"
+
+          (cd "$PKG" && zip -r9 -n .apk:.png "$OUT/$ZIP_NAME" .)
+          (cd "$OUT" && sha256sum "$ZIP_NAME" > "${ZIP_NAME}.sha256")
+          ls -lh "$OUT"
+          cat "$OUT/${ZIP_NAME}.sha256"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.zip_name }}
+          path: ${{ runner.temp }}/work/dist/*
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: steps.meta.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          ZIP_NAME: ${{ steps.meta.outputs.zip_name }}
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/work/dist"
+          NOTES="$RUNNER_TEMP/release_notes.md"
+
+          cat > "$NOTES" <<EOF
+          ## Leica Camera \`${VERSION}\` for POCO F7 (\`onyx\`) — HyperOS 3 / 4
+
+          Flashable KernelSU / KernelSU-Next / Magisk module built automatically from commit \`${GITHUB_SHA::7}\`.
+
+          ### Highlights
+          - **Rebased on Leica MiuiCamera \`6.8.003520.2\`** (Android 16 & Android 17 compatible, 4K60 realtime filters, 120Hz UI unlock, live watermark preview, direct MiSys POSIX I/O, silenced Chinese R&D Toast).
+          - **6 Recalibrated \`512×512\` 3D LUTs** (\`Leica M3\`, \`Leica M9\`, \`Leica M10-R\`, \`Portra 400\`, \`CineStill 800T\`, \`Classic Chrome\`) preserved across Photo, Video (\`/system/odm/etc/camera/videofilter/\`), and native **Leica Essential (\`M3\`/\`M9\`/\`M10-R\`)**, with native film grain, soft vignette, 2-line badges, and custom \`(i)\` descriptions.
+          - **99% default \`HIGH\` JPEG quality** (\`0x63\`), **CandySDK GPU micro-sharpening** on \`Leica M9\` & \`Leica M10-R\`, and **Xiaomi 17 Ultra Custom Photographic Style** (\`camera.feature.styleVersion=2\`).
+          - **Native MIUI Gallery** thumbnail fix + full SELinux Enforcing watermark rules (\`priv_app\` / \`priv_app_36\` / \`priv_app_37\`) + universal Magisk/KSU \`system/odm/\` layout.
+
+          See [\`CHANGELOG.md\`](https://github.com/${GITHUB_REPOSITORY}/blob/main/CHANGELOG.md) for full details.
+
+          ### SHA-256
+          \`\`\`
+          $(cat "$OUT/${ZIP_NAME}.sha256")
+          \`\`\`
+
+          ---
+          - **By:** \`@penjualgorengan\`
+          - **Credits:** \`IRedDragonICY\` & \`PureCN\`
+          - **Disclaimer:** Full AI Build; Gemini Neon 4 · Tested on my Poco F7 ID Variant
+          EOF
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$OUT/$ZIP_NAME" "$OUT/${ZIP_NAME}.sha256" --clobber
+            gh release edit "$TAG" --title "Leica Camera ${VERSION}" --notes-file "$NOTES"
+          else
+            gh release create "$TAG" "$OUT/$ZIP_NAME" "$OUT/${ZIP_NAME}.sha256" \
+              --title "Leica Camera ${VERSION}" \
+              --notes-file "$NOTES" \
+              --latest
+          fi

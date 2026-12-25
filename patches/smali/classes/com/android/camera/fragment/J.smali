@@ -1,9 +1,9 @@
-.class public final Lcom/android/camera/fragment/G;
+.class public final Lcom/android/camera/fragment/J;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
 # interfaces
-.implements Lcom/android/camera/fragment/a1;
+.implements Lcom/android/camera/fragment/Y0;
 
 
 # instance fields
@@ -14,7 +14,7 @@
 .method public final g(I)V
     .locals 0
 
-    iget-object p0, p0, Lcom/android/camera/fragment/G;->a:Landroid/widget/ImageView;
+    iget-object p0, p0, Lcom/android/camera/fragment/J;->a:Landroid/widget/ImageView;
 
     if-eqz p0, :cond_0
 
@@ -27,7 +27,7 @@
 .method public final getView()Landroid/view/View;
     .locals 0
 
-    iget-object p0, p0, Lcom/android/camera/fragment/G;->a:Landroid/widget/ImageView;
+    iget-object p0, p0, Lcom/android/camera/fragment/J;->a:Landroid/widget/ImageView;
 
     return-object p0
 .end method
@@ -37,13 +37,13 @@
 
     const-string p0, "name"
 
-    invoke-static {p1, p0}, LFv/o;->h(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, p0}, Lxv/l;->h(Ljava/lang/Object;Ljava/lang/String;)V
 
-    new-instance p0, Lpv/i;
+    new-instance p0, Lhv/i;
 
     const-string p1, "An operation is not implemented: Not yet implemented"
 
-    invoke-direct {p0, p1}, Lpv/i;-><init>(Ljava/lang/String;)V
+    invoke-direct {p0, p1}, Lhv/i;-><init>(Ljava/lang/String;)V
 
     throw p0
 .end method
@@ -51,7 +51,7 @@
 .method public final i(IZZ)V
     .locals 0
 
-    iget-object p0, p0, Lcom/android/camera/fragment/G;->a:Landroid/widget/ImageView;
+    iget-object p0, p0, Lcom/android/camera/fragment/J;->a:Landroid/widget/ImageView;
 
     if-eqz p0, :cond_2
 
@@ -67,7 +67,7 @@
 
     const-string p2, "null cannot be cast to non-null type kotlin.Boolean"
 
-    invoke-static {p1, p2}, LFv/o;->f(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, p2}, Lxv/l;->f(Ljava/lang/Object;Ljava/lang/String;)V
 
     check-cast p1, Ljava/lang/Boolean;
 
@@ -97,9 +97,9 @@
 
     move-result-object p1
 
-    const p2, 0x7f060029
+    const p2, 0x7f06002a
 
-    invoke-static {p1, p2}, LX/a$b;->a(Landroid/content/Context;I)I
+    invoke-static {p1, p2}, LW/a$b;->a(Landroid/content/Context;I)I
 
     move-result p1
 
@@ -120,7 +120,7 @@
 
     const/4 v0, 0x0
 
-    invoke-virtual {p0, v0, v0, p1}, Lcom/android/camera/fragment/G;->i(IZZ)V
+    invoke-virtual {p0, v0, v0, p1}, Lcom/android/camera/fragment/J;->i(IZZ)V
 
     return-void
 .end method
@@ -143,7 +143,7 @@
     goto :goto_0
 
     :cond_0
-    iget-object v1, p0, Lcom/android/camera/fragment/G;->a:Landroid/widget/ImageView;
+    iget-object v1, p0, Lcom/android/camera/fragment/J;->a:Landroid/widget/ImageView;
 
     if-nez v1, :cond_1
 
@@ -162,7 +162,7 @@
 
     check-cast p1, Lcom/android/camera/data/data/d;
 
-    invoke-virtual {p0, p1}, Lcom/android/camera/fragment/G;->m(Lcom/android/camera/data/data/d;)V
+    invoke-virtual {p0, p1}, Lcom/android/camera/fragment/J;->m(Lcom/android/camera/data/data/d;)V
 
     return-void
 
@@ -182,9 +182,9 @@
 
     const-string v0, "data"
 
-    invoke-static {p1, v0}, LFv/o;->h(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {p1, v0}, Lxv/l;->h(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object p0, p0, Lcom/android/camera/fragment/G;->a:Landroid/widget/ImageView;
+    iget-object p0, p0, Lcom/android/camera/fragment/J;->a:Landroid/widget/ImageView;
 
     if-eqz p0, :cond_0
 
@@ -194,17 +194,17 @@
 
     iget v1, p1, Lcom/android/camera/data/data/d;->l:I
 
-    invoke-static {v0, v1}, LE9/e;->customBadgeDrawable(Landroid/content/res/Resources;I)Landroid/graphics/drawable/Drawable;
+    invoke-static {v0, v1}, LB9/e;->customBadgeDrawable(Landroid/content/res/Resources;I)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
-    if-eqz v0, :jtt_g_std
+    if-eqz v0, :jtt_j_std
 
     invoke-virtual {p0, v0}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
     return-void
 
-    :jtt_g_std
+    :jtt_j_std
     iget p1, p1, Lcom/android/camera/data/data/d;->k:I
 
     invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setImageResource(I)V

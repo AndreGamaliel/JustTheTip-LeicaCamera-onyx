@@ -2,3 +2,6 @@
 ro.theme_leica=true
 ro.theme_customize=LCC
 camera.debug.safe.check.disable=true
+
+# Unlock Xiaomi 17 Ultra Custom Photographic Style (2D Palette + 8 live GPU parameters + presets)
+camera.feature.styleVersion=2
