@@ -341,16 +341,32 @@ jobs:
           OUT="$RUNNER_TEMP/work/dist"
           NOTES="$RUNNER_TEMP/release_notes.md"
 
+          LATEST_CHANGES=$(python3 - "$VERSION" <<'PY'
+          import sys, pathlib
+          ver = sys.argv[1]
+          text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
+          lines = text.splitlines()
+          out, capturing = [], False
+          for ln in lines:
+              if ln.startswith("## "):
+                  if capturing:
+                      break
+                  if ver in ln or not out:
+                      capturing = True
+                      continue
+              elif capturing:
+                  out.append(ln)
+          print("\n".join(out).strip())
+          PY
+          )
+
           cat > "$NOTES" <<EOF
           ## Leica Camera \`${VERSION}\` for POCO F7 (\`onyx\`) — HyperOS 3 / 4
 
-          Flashable KernelSU / KernelSU-Next / Magisk module built automatically from commit \`${GITHUB_SHA::7}\`.
+          Flashable KernelSU / KernelSU-Next / APatch / Magisk module built automatically from commit \`${GITHUB_SHA::7}\`.
 
-          ### Highlights
-          - **Rebased on Leica MiuiCamera \`6.8.003520.2\`** (Android 16 & Android 17 compatible, 4K60 realtime filters, 120Hz UI unlock, live watermark preview, direct MiSys POSIX I/O, silenced Chinese R&D Toast).
-          - **6 Recalibrated \`512×512\` 3D LUTs** (\`Leica M3\`, \`Leica M9\`, \`Leica M10-R\`, \`Portra 400\`, \`CineStill 800T\`, \`Classic Chrome\`) preserved across Photo, Video (\`/system/odm/etc/camera/videofilter/\`), and native **Leica Essential (\`M3\`/\`M9\`/\`M10-R\`)**, with native film grain, soft vignette, 2-line badges, and custom \`(i)\` descriptions.
-          - **99% default \`HIGH\` JPEG quality** (\`0x63\`), **CandySDK GPU micro-sharpening** on \`Leica M9\` & \`Leica M10-R\`, and **Xiaomi 17 Ultra Custom Photographic Style** (\`camera.feature.styleVersion=2\`).
-          - **Native MIUI Gallery** thumbnail fix + full SELinux Enforcing watermark rules (\`priv_app\` / \`priv_app_36\` / \`priv_app_37\`) + universal Magisk/KSU \`system/odm/\` layout.
+          ### What's New
+          ${LATEST_CHANGES}
 
           See [\`CHANGELOG.md\`](https://github.com/${GITHUB_REPOSITORY}/blob/main/CHANGELOG.md) for full details.
 
