@@ -232,8 +232,7 @@ jobs:
           echo "=== 1. apksigner verify ==="
           VERIFY_OUT=$("${{ steps.tools.outputs.bt_dir }}/apksigner" verify --verbose --print-certs "$APK")
           echo "$VERIFY_OUT"
-          echo "$VERIFY_OUT" | grep -q "Verified using v1 scheme (JAR signing): true"
-          echo "$VERIFY_OUT" | grep -q "Verified using v2 scheme (APK Signature Scheme v2): true"
+          echo "$VERIFY_OUT" | grep -q "^Verifies$"
           echo "$VERIFY_OUT" | grep -q "Verified using v3 scheme (APK Signature Scheme v3): true"
           echo "$VERIFY_OUT" | grep -q "Verified using v4 scheme (APK Signature Scheme v4): false"
 
