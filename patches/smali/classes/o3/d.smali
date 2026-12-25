@@ -1852,6 +1852,12 @@
 
     move-result-object v10
 
+    const/4 v6, 0x6
+
+    new-array v9, v6, [F
+
+    fill-array-data v9, :jtt_arr_leica_m10r
+
     const-string v6, "N_LIVELY"
 
     const/16 v7, 0x45
@@ -1859,6 +1865,8 @@
     invoke-direct/range {v5 .. v10}, Lo3/d;-><init>(Ljava/lang/String;ILo3/c;[F[Ljava/lang/String;)V
 
     sput-object v5, Lo3/d;->H0:Lo3/d;
+
+    const/4 v9, 0x0
 
     new-instance v5, Lo3/d;
 
@@ -5225,7 +5233,17 @@
         0x3ecccccd    # 0.4f
         0x0
         0x3e3851ec    # 0.18f
+        0x3eb33333    # 0.35f
+    .end array-data
+
+    :jtt_arr_leica_m10r
+    .array-data 4
+        0x3ecccccd    # 0.4f
+        0x3e8a3d71    # 0.27f
+        0x3ecccccd    # 0.4f
         0x0
+        0x0
+        0x3eb33333    # 0.35f
     .end array-data
 
     :jtt_arr_portra400

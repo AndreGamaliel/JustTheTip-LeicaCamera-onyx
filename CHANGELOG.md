@@ -1,5 +1,10 @@
 # Changelog
 
+## `v6.8.003520.2-hos3-r10.1` (2026-12-25)
+- **Fixed `Leica M10-R` shutter capture failure (both Leica Essential & Leica Looks):** Attached a non-null `float[6]` CandySDK parameter array (`:jtt_arr_leica_m10r`, `SharpenIntensity=0.35`) to `Lo3/d;->H0` (`N_LIVELY`) in `o3/d.smali` to prevent `NullPointerException` in `MIVIRenderTag$TagForCandy.getFilterCandyParams` at capture time, and set `Leica M9` (`:jtt_arr_leica_m9`) sharpening intensity to `0.35`.
+- **Fixed offline MIVI LUT & watermark writes in SELinux Enforcing (`sepolicy.rule`):** Added `typeattribute vendor_camera_data_file mlstrustedobject` plus `priv_app` / `priv_app_36` / `priv_app_37` & `cameraserver` permissions for `6.8`'s direct POSIX writes into `/data/vendor/camera/` (`MIVILutSaver` & `OnyxPortHelper`), so Leica Essential (`M3`/`M9`/`M10-R`), custom LUTs, Custom Photographic Style, and watermarks apply to saved photos reliably.
+- **Sticky-bit ownership cleanup (`customize.sh`, `post-fs-data.sh`, `uninstall.sh`):** Clears all legacy `system:camera`-owned `/data/vendor/camera/lut_*.png`, `Test.txt`, and `watermarks/` on install/upgrade so `com.android.camera` recreates them cleanly under its own UID.
+
 ## `v6.8.003520.2-hos3-r10` (2026-12-25)
 - **Rebased onto Leica MiuiCamera `6.8.003520.2`** (`versionCode=680035202`, Android 16 & Android 17 / HyperOS 4 compatible):
   - Brings upstream 4K60 realtime filters, 120Hz UI unlock, live watermark preview, direct MiSys POSIX I/O, and natively silenced Chinese R&D Toast.

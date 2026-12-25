@@ -30,6 +30,20 @@ allow priv_app_37 hypsys_ssi_default binder { call transfer }
 allow priv_app_37 hypsys_ssi_default fd use
 allow priv_app_37 hypsys_ssi_service service_manager find
 
+# MiuiCamera 6.8 direct POSIX I/O to /data/vendor/camera/ (MIVILutSaver & OnyxPortHelper watermarks)
+typeattribute vendor_camera_data_file mlstrustedobject
+allow priv_app vendor_data_file dir { search }
+allow priv_app_36 vendor_data_file dir { search }
+allow priv_app_37 vendor_data_file dir { search }
+allow priv_app vendor_camera_data_file dir { create read write open getattr setattr search add_name remove_name rmdir }
+allow priv_app_36 vendor_camera_data_file dir { create read write open getattr setattr search add_name remove_name rmdir }
+allow priv_app_37 vendor_camera_data_file dir { create read write open getattr setattr search add_name remove_name rmdir }
+allow priv_app vendor_camera_data_file file { create read write open getattr setattr unlink rename append map }
+allow priv_app_36 vendor_camera_data_file file { create read write open getattr setattr unlink rename append map }
+allow priv_app_37 vendor_camera_data_file file { create read write open getattr setattr unlink rename append map }
+allow cameraserver vendor_camera_data_file dir { search getattr open read }
+allow cameraserver vendor_camera_data_file file { read open getattr map }
+
 # Silence benign camera property & migt_dev audit spam
 allow priv_app vendor_frc_prop file { read open getattr map }
 allow priv_app_36 vendor_frc_prop file { read open getattr map }
@@ -39,4 +53,7 @@ allow hal_camera_default system_prop file { read open getattr map }
 allow priv_app migt_dev chr_file { read write open ioctl }
 allow priv_app_36 migt_dev chr_file { read write open ioctl }
 allow priv_app_37 migt_dev chr_file { read write open ioctl }
+allow priv_app vendor_camera_sensor_prop file { read open getattr map }
+allow priv_app_36 vendor_camera_sensor_prop file { read open getattr map }
+allow priv_app_37 vendor_camera_sensor_prop file { read open getattr map }
 allow system_server vendor_camera_sensor_prop file { read open getattr map }
