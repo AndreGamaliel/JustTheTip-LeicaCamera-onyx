@@ -1,6 +1,6 @@
 #!/system/bin/sh
 MODDIR=${0%/*}
-FLAG="$MODDIR/.cache_cleared_680035204"
+FLAG="$MODDIR/.cache_cleared_680035205"
 if [ ! -f "$FLAG" ]; then
   rm -rf /data/system/package_cache/*/MiuiCamera* 2>/dev/null || true
   rm -rf /data/dalvik-cache/arm64/*MiuiCamera* 2>/dev/null || true

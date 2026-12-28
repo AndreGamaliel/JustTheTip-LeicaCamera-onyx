@@ -48,7 +48,7 @@ jobs:
             fi
             PUBLISH="${{ inputs.publish_release }}"
           fi
-          ZIP_NAME="JustTheTip-LeicaCamera-onyx-HOS3-${VERSION}.zip"
+          ZIP_NAME="JustTheTip-LeicaCamera-onyx-${VERSION}.zip"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "vcode=$VCODE" >> "$GITHUB_OUTPUT"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
@@ -361,7 +361,7 @@ jobs:
           )
 
           cat > "$NOTES" <<EOF
-          ## Leica Camera \`${VERSION}\` for POCO F7 (\`onyx\`) — HyperOS 3 / 4
+          ## Leica Camera \`${VERSION}\` for POCO F7 (\`onyx\`) — HyperOS 3 / 4 & ColorOS 17
 
           Flashable KernelSU / KernelSU-Next / APatch / Magisk module built automatically from commit \`${GITHUB_SHA::7}\`.
 

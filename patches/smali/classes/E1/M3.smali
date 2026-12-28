@@ -136,6 +136,18 @@
     invoke-direct {v1, v5, p2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
     :goto_0
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v6
+
+    const-string v5, "com.miui.gallery"
+
+    invoke-virtual {v6, v5}, Landroid/content/pm/PackageManager;->getLaunchIntentForPackage(Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_jtt_non_miui_gallery
+
     const-string v5, "com.miui.gallery"
 
     invoke-virtual {v1, v5}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
@@ -143,6 +155,13 @@
     const-string v5, "from_MiuiCamera"
 
     invoke-virtual {v1, v5, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+
+    goto :goto_1
+
+    :cond_jtt_non_miui_gallery
+    const-string v5, "com.android.camera.action.REVIEW"
+
+    invoke-virtual {v1, v5}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
     :goto_1
     if-eqz p1, :cond_2

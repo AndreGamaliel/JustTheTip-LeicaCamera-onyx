@@ -7,7 +7,7 @@ Base APK: `MiuiCamera.apk` (`6.8.003520.2_IRedDragonICY`, commit `049cd98`) from
 
 | DEX | Class File | Purpose |
 | :--- | :--- | :--- |
-| `classes.dex` | `E1/M3.smali` | Restore native `com.miui.gallery` intent (`from_MiuiCamera=true`) when tapping camera thumbnail |
+| `classes.dex` | `E1/M3.smali` | Auto-detect Gallery on thumbnail tap (`com.miui.gallery` + `from_MiuiCamera=true` on HyperOS; package-free `REVIEW` intent resolving directly to ColorOS Gallery `com.coloros.gallery3d` on COS17 or default Gallery on AOSP) |
 | `classes.dex` | `E1/F3.smali` | Bump default `HIGH` JPEG quality from `96%/95%` (`0x60`/`0x5f`) to `99%` (`0x63`/`0x63`) |
 | `classes.dex` | `com/android/camera/module/Camera2Module.smali` | Bridge Leica Essential `M3`/`M9`/`M10-R` directly to our recalibrated LUTs (`0x10057`, `0x1004c`, `0x10045`) |
 | `classes.dex` | `o3/d.smali` | Attach per-filter `float[6]` native CandySDK film grain & soft vignette parameters to the 5 grained custom filters |

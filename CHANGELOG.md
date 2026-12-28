@@ -1,5 +1,11 @@
 # Changelog
 
+## `v6.8.003520.2-r10.3` (2026-12-28)
+- **Added ColorOS 17 / OxygenOS 17 & AOSP port support (universal HyperOS 3/4 + COS17 module):**
+  - **Dynamic partition auto-detection (`customize.sh`):** Detects stock `MiuiCamera` in `/system_ext/priv-app/MiuiCamera` (ColorOS 17 / AOSP), `/product/priv-app/MiuiCamera` (HyperOS 3/4), or `/system/priv-app/MiuiCamera`, relocating the APK, `privapp-permissions-miuicamera.xml`, `REPLACE`, `REMOVE` (`oat/`), and opaque xattr automatically at install time.
+  - **Universal Gallery thumbnail resolver (`E1/M3.smali`):** Uses `com.miui.gallery` (`from_MiuiCamera=true`) when MIUI Gallery is installed on HyperOS, and falls back cleanly to package-free `com.android.camera.action.REVIEW` on non-HyperOS ROMs (resolving directly to ColorOS Gallery `com.coloros.gallery3d/com.oppo.gallery3d.app.ViewGallery` on COS17 or default Gallery/Photos on AOSP).
+  - **Permissions parity:** Added `mediatek.permission.ACCESS_APU_SYS` to `privapp-permissions-miuicamera.xml` and automatically prunes MIUI-only `com.miui.*` permission entries on non-HyperOS ROMs.
+
 ## `v6.8.003520.2-hos3-r10.2` (2026-12-26)
 - **Fixed HyperOS 4 (Android 17) & overlayfs `LogUploadFileProvider` launch crash (`ClassNotFoundException` from stale stock 6.7 `oat/` & `dalvik-cache`):**
   - Added explicit overlayfs opaque xattr (`setfattr -n trusted.overlay.opaque -v y`), KernelSU `REMOVE="/system/product/priv-app/MiuiCamera/oat"`, and `.replace` in `customize.sh` so stock `oat/arm64/MiuiCamera.{odex,vdex}` is reliably hidden across KernelSU, KernelSU-Next, APatch, NoMount, meta-overlayfs, and Magisk.
