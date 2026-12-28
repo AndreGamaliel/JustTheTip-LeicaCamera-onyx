@@ -3,7 +3,7 @@
 Base APK: `MiuiCamera.apk` (`6.8.003520.2_IRedDragonICY`, commit `049cd98`) from `Yasvara-Devices/android_vendor_xiaomi_onyx-miuicamera` (`yasvara-17.0`).
 - Base SHA-256: `429ee43cc2fd3908e80986339564dd3cf330c1c3cc5b4a3d8a29012dfa7b149a`
 
-## Patched Smali Classes (12 files across 3 DEXes)
+## Patched Smali Classes (15 files across 3 DEXes)
 
 | DEX | Class File | Purpose |
 | :--- | :--- | :--- |
@@ -11,12 +11,15 @@ Base APK: `MiuiCamera.apk` (`6.8.003520.2_IRedDragonICY`, commit `049cd98`) from
 | `classes.dex` | `E1/F3.smali` | Bump default `HIGH` JPEG quality from `96%/95%` (`0x60`/`0x5f`) to `99%` (`0x63`/`0x63`) |
 | `classes.dex` | `com/android/camera/module/Camera2Module.smali` | Bridge Leica Essential `M3`/`M9`/`M10-R` directly to our recalibrated LUTs (`0x10057`, `0x1004c`, `0x10045`) |
 | `classes.dex` | `o3/d.smali` | Attach per-filter `float[6]` native CandySDK film grain & soft vignette parameters to the 5 grained custom filters |
+| `classes.dex` | `v2/T.smali` | Deduplicate `ComponentRunningFilter` items in order by filter ID (`d.s`) so custom LUT slots never appear twice in `StyleWorkspace` or filter strips |
+| `classes.dex` | `com/android/camera/features/mode/capture/d.smali` | Resolve custom filter names via `customNameForRes` when saving official `StyleWorkspace` (`MiCamStyleRear`) presets |
 | `classes.dex` | `com/android/camera/fragment/e.smali` | Hook `u(I)` and add `customNameForRes(I)` custom filter display name mapper |
-| `classes.dex` | `com/android/camera/fragment/J.smali` | Hook `EffectNameImageStyle` tile icon to render crisp 2-line badges via `LB9/e;->customBadgeDrawable` |
+| `classes.dex` | `com/android/camera/fragment/J.smali` | Hook `EffectNameImageStyle` tile icon to render crisp 2-line badges via `LB9/e;->customBadgeDrawable` (and guard invalid `<= 0` icon IDs) |
+| `classes.dex` | `com/android/camera/fragment/K.smali` | Hook `EffectNameTextStyle` to display custom filter names via `customNameForRes` and fallback to `d.p` |
 | `classes.dex` | `I2/i.smali` | Hook secondary pill badge renderer to use `LB9/e;->customBadgeDrawable` |
 | `classes.dex` | `com/android/camera/features/mode/capture/Z0.smali` | Hook closed bottom-right viewfinder pill icon to render matching 2-line badges (`LEICA M3`, `FILM 800T`, etc.) |
 | `classes3.dex` | `B9/j.smali` | Append all 6 custom entries (`order=13..18`) after `LEICA BLU` in Photo (`c()`) and Video (`d()`) Leica Looks with native HAL video filter IDs (`0xa1`, `0x6e`, `0xa0`, `0x9f`, `0x90`, `0x92`) |
-| `classes3.dex` | `B9/e.smali` | Unified cached 2-line badge renderer (`getCustomBadgeBitmap`/`bindCustomBadge`/`customBadgeDrawable`), custom titles, and custom `(i)` film-stock descriptions (`customDescForRes`) |
+| `classes3.dex` | `B9/e.smali` | Unified cached 2-line badge renderer (`getCustomBadgeBitmap`/`bindCustomBadge`/`customBadgeDrawable` including `FILM POS`/`FILM NEG`), custom titles, and custom `(i)` film-stock descriptions (`customDescForRes`) |
 | `classes3.dex` | `P9/k.smali` | Resolve custom filter display names in above-strip title (`nt()`) & accessibility labels |
 | `classes5.dex` | `com/xiaomi/camera/effect/EffectController.smali` | Enable native film grain (`K(I)Z`), soft vignette (`J(I)Z`), and GPU micro-sharpening (`L(I)Z` on `Leica M10-R` `0x45` & `Leica M9` `0x4c`) |
 

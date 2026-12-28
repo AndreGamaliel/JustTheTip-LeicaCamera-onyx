@@ -207,6 +207,8 @@
     :jtt_j_std
     iget p1, p1, Lcom/android/camera/data/data/d;->k:I
 
+    if-lez p1, :cond_0
+
     invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     :cond_0

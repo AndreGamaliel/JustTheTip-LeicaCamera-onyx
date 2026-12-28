@@ -32,7 +32,7 @@ REMOVE="
 
 ui_print " "
 ui_print "=============================================="
-ui_print " Leica Camera 6.8.003520.2 (HOS3/4 & COS17 r10.3)"
+ui_print " Leica Camera 6.8.003520.2 (HOS3/4 & COS17 r10.4)"
 ui_print " + Leica M3 / M9 / M10-R / Portra 400 /"
 ui_print "   CineStill 800T / Classic Chrome 3D LUTs"
 ui_print " + 99% JPEG / Custom Style / 4K60 Filters"
@@ -80,7 +80,7 @@ if [ -d "$MODPATH/odm/etc/camera/videofilter" ]; then
   set_perm_recursive "$MODPATH/odm/etc/camera/videofilter" 0 0 0755 0644 u:object_r:vendor_configs_file:s0
 fi
 
-ui_print "- Clearing stale ART, package, watermark, LUT & cloud filter caches..."
+ui_print "- Clearing stale ART, package, watermark, LUT, StyleWorkspace & filter caches..."
 rm -rf /data/system/package_cache/*/MiuiCamera* 2>/dev/null || true
 rm -rf /data/dalvik-cache/arm64/*MiuiCamera* 2>/dev/null || true
 rm -rf /data/misc/profiles/ref/com.android.camera* 2>/dev/null || true
@@ -89,7 +89,15 @@ rm -rf /data/user/0/com.android.camera/files/watermarks 2>/dev/null || true
 rm -rf /data/user/0/com.android.camera/files/video_watermarks 2>/dev/null || true
 rm -rf /data/vendor/camera/watermarks /data/vendor/camera/video_watermarks 2>/dev/null || true
 rm -rf /data/user/0/com.android.camera/files/filter_resource/filter_table/* 2>/dev/null || true
+rm -rf /data/user/0/com.android.camera/files/Workspace/MiCamStyleRear/MiCamStyleRear_official_* 2>/dev/null || true
 rm -f /data/vendor/camera/lut_*.png /data/vendor/camera/Test.txt 2>/dev/null || true
+GLOBAL_XML="/data/user/0/com.android.camera/shared_prefs/camera_settings_global.xml"
+if [ -f "$GLOBAL_XML" ]; then
+  if grep -v 'pref_camera_style_rear_official_loaded_key\|pref_camera_sort_modes_key\|pref_user_edit_modes' "$GLOBAL_XML" > "$GLOBAL_XML.tmp" && [ -s "$GLOBAL_XML.tmp" ]; then
+    cat "$GLOBAL_XML.tmp" > "$GLOBAL_XML"
+  fi
+  rm -f "$GLOBAL_XML.tmp"
+fi
 
-ui_print "- Done! Reboot to load Leica Camera 6.8 (r10.3)."
+ui_print "- Done! Reboot to load Leica Camera 6.8 (r10.4)."
 ui_print " "

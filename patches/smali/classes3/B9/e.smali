@@ -1366,7 +1366,7 @@
 
     const v1, 0x7f080156
 
-    if-ne p1, v1, :jtt_gb_none
+    if-ne p1, v1, :jtt_gb6
 
     :jtt_gb5_hit
     const/4 v2, 0x5
@@ -1375,12 +1375,38 @@
 
     const-string v4, "CHRM"
 
+    goto :jtt_gb_draw
+
+    :jtt_gb6
+    const v1, 0x7f1404e7
+
+    if-ne p1, v1, :jtt_gb7
+
+    const/4 v2, 0x6
+
+    const-string v3, "FILM"
+
+    const-string v4, "POS"
+
+    goto :jtt_gb_draw
+
+    :jtt_gb7
+    const v1, 0x7f140525
+
+    if-ne p1, v1, :jtt_gb_none
+
+    const/4 v2, 0x7
+
+    const-string v3, "FILM"
+
+    const-string v4, "NEG"
+
     :jtt_gb_draw
     sget-object v5, LB9/e;->jttBadgeCache:[Landroid/graphics/Bitmap;
 
     if-nez v5, :jtt_gb_hascache
 
-    const/4 v5, 0x6
+    const/16 v5, 0x8
 
     new-array v5, v5, [Landroid/graphics/Bitmap;
 

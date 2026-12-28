@@ -1,5 +1,13 @@
 # Changelog
 
+## `v6.8.003520.2-r10.4` (2026-12-28)
+- **Fixed duplicate filters & unnamed tiles in Custom Photographic Style (`StyleWorkspace`) and filter strips:**
+  - Deduplicated `ComponentRunningFilter` (`v2/T.smali`) in order by filter ID (`d.s`), removing the 6 duplicate stock slots (`0x10039`, `0x10045`, `0x1004c`, `0x10057`, `0x100df`, `0x100e1`) while keeping all 6 custom LUTs plus `Positive` & `Negative`.
+  - Added `FILM / POS` (`0x7f1404e7`) and `FILM / NEG` (`0x7f140525`) 2-line badges in `B9/e.smali` and guarded `J.smali` against invalid `<= 0` drawable IDs so no filter tile renders blank/unnamed.
+  - Wired `customNameForRes` into `EffectNameTextStyle` (`com/android/camera/fragment/K.smali`) and `BaseCamStyleWorkspace` (`com/android/camera/features/mode/capture/d.smali`) so Custom Style presets save and display under real custom names (`Leica M3`, `Leica M9`, `Leica M10-R`, `Portra 400`, `CineStill 800T`, `Classic Chrome`).
+- **Fixed Leica Essential (`mode 256`) missing from main mode bar on 6.7 → 6.8 upgrades:** Automatically resets stale `MiCamStyleRear_official_*` presets, `pref_camera_style_rear_official_loaded_key`, and old 6.7 `pref_camera_sort_modes_key` in `customize.sh` & `post-fs-data.sh` (preserving user-created custom presets).
+- **ColorOS 17 SELinux DSP & display rules (`sepolicy.rule`):** Added `vendor_displayfeature_prop`, `adsprpcd_file`, `vendor_xdsp_device`, and `vendor_qdsp_device` rules for `priv_app` / `priv_app_36` / `priv_app_37`.
+
 ## `v6.8.003520.2-r10.3` (2026-12-28)
 - **Added ColorOS 17 / OxygenOS 17 & AOSP port support (universal HyperOS 3/4 + COS17 module):**
   - **Dynamic partition auto-detection (`customize.sh`):** Detects stock `MiuiCamera` in `/system_ext/priv-app/MiuiCamera` (ColorOS 17 / AOSP), `/product/priv-app/MiuiCamera` (HyperOS 3/4), or `/system/priv-app/MiuiCamera`, relocating the APK, `privapp-permissions-miuicamera.xml`, `REPLACE`, `REMOVE` (`oat/`), and opaque xattr automatically at install time.
