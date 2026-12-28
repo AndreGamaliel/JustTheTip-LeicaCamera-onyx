@@ -93,7 +93,7 @@ rm -rf /data/user/0/com.android.camera/files/Workspace/MiCamStyleRear/MiCamStyle
 rm -f /data/vendor/camera/lut_*.png /data/vendor/camera/Test.txt 2>/dev/null || true
 GLOBAL_XML="/data/user/0/com.android.camera/shared_prefs/camera_settings_global.xml"
 if [ -f "$GLOBAL_XML" ]; then
-  if grep -v 'pref_camera_style_rear_official_loaded_key\|pref_camera_sort_modes_key\|pref_user_edit_modes' "$GLOBAL_XML" > "$GLOBAL_XML.tmp" && [ -s "$GLOBAL_XML.tmp" ]; then
+  if grep -Ev 'pref_camera_style_rear_official_loaded_key|pref_camera_sort_modes_key|pref_user_edit_modes' "$GLOBAL_XML" > "$GLOBAL_XML.tmp" && [ -s "$GLOBAL_XML.tmp" ]; then
     cat "$GLOBAL_XML.tmp" > "$GLOBAL_XML"
   fi
   rm -f "$GLOBAL_XML.tmp"
