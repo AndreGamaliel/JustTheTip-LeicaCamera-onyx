@@ -158,7 +158,7 @@ jobs:
           unzip -p "$WORK/out_c3_rebuilt.apk" classes.dex > "$STAGE/classes3.dex"
           unzip -p "$WORK/out_c5_rebuilt.apk" classes.dex > "$STAGE/classes5.dex"
 
-          # Stage all 8 recalibrated Photo 3D LUT PNG slots
+          # Stage all 9 recalibrated Photo 3D LUT PNG slots
           cp luts/leica_m3.png       "$STAGE/res/raw/lut_normal_p_160nc.png"
           cp luts/leica_m9.png       "$STAGE/res/raw/lut_normal_blackgold.png"
           cp luts/leica_m9.png       "$STAGE/res/raw/lut_video_blackgold.png"
@@ -167,6 +167,7 @@ jobs:
           cp luts/portra_400.png     "$STAGE/res/raw/lut_effect_fbld.png"
           cp luts/cinestill_800t.png "$STAGE/res/raw/lut_effect_rh.png"
           cp luts/classic_chrome.png "$STAGE/res/raw/lut_effect_tc.png"
+          cp luts/y2k_dream.png      "$STAGE/res/raw/lut_effect_rl.png"
 
           # Copy base APK and strip ONLY old signature entries (keep META-INF/services/* intact!)
           cp "$WORK/base.apk" "$WORK/patched.apk"
@@ -187,7 +188,8 @@ jobs:
             res/raw/lut_normal_flower_dream.png \
             res/raw/lut_effect_fbld.png \
             res/raw/lut_effect_rh.png \
-            res/raw/lut_effect_tc.png)
+            res/raw/lut_effect_tc.png \
+            res/raw/lut_effect_rl.png)
 
           # 16 KB page alignment
           "${{ steps.tools.outputs.bt_dir }}/zipalign" -P 16 -f 4 "$WORK/patched.apk" "$WORK/aligned.apk"
@@ -267,7 +269,7 @@ jobs:
                   assert methods <= 65536, f"{dn} exceeds 64K methods: {methods}"
                   print(f"DEX OK: {dn} ({len(data):,} bytes, {methods}/65536 methods, STORED)")
 
-              # Verify all 8 Photo LUTs stored uncompressed and byte-identical to luts/*.png
+              # Verify all 9 Photo LUTs stored uncompressed and byte-identical to luts/*.png
               photo_luts = {
                   "res/raw/lut_normal_p_160nc.png": "luts/leica_m3.png",
                   "res/raw/lut_normal_blackgold.png": "luts/leica_m9.png",
@@ -277,6 +279,7 @@ jobs:
                   "res/raw/lut_effect_fbld.png": "luts/portra_400.png",
                   "res/raw/lut_effect_rh.png": "luts/cinestill_800t.png",
                   "res/raw/lut_effect_tc.png": "luts/classic_chrome.png",
+                  "res/raw/lut_effect_rl.png": "luts/y2k_dream.png",
               }
               for apk_entry, src_file in photo_luts.items():
                   info = z.getinfo(apk_entry)
@@ -286,7 +289,7 @@ jobs:
                   assert h_apk == h_src, f"SHA256 mismatch on {apk_entry} vs {src_file}"
                   print(f"Photo LUT OK: {apk_entry} == {src_file} ({h_apk[:12]})")
 
-          # Verify all 6 Video HAL LUT overlays match luts/*.png
+          # Verify all 7 Video HAL LUT overlays match luts/*.png
           video_luts = {
               "module/system/odm/etc/camera/videofilter/161_KP160.png": "luts/leica_m3.png",
               "module/system/odm/etc/camera/videofilter/110_BlackGold.png": "luts/leica_m9.png",
@@ -294,6 +297,7 @@ jobs:
               "module/system/odm/etc/camera/videofilter/159_Flowers.png": "luts/portra_400.png",
               "module/system/odm/etc/camera/videofilter/144_RedHero.png": "luts/cinestill_800t.png",
               "module/system/odm/etc/camera/videofilter/146_TactileGreen.png": "luts/classic_chrome.png",
+              "module/system/odm/etc/camera/videofilter/143_RedLantern.png": "luts/y2k_dream.png",
           }
           for odm_file, src_file in video_luts.items():
               h_odm = hashlib.sha256((repo / odm_file).read_bytes()).hexdigest()

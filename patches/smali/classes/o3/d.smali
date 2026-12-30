@@ -4306,8 +4306,6 @@
 
     sput-object v5, Lo3/d;->F3:Lo3/d;
 
-    const/4 v9, 0x0
-
     new-instance v5, Lo3/d;
 
     const-string v0, "lut_effect_rl"
@@ -4315,6 +4313,12 @@
     filled-new-array {v0}, [Ljava/lang/String;
 
     move-result-object v10
+
+    const/4 v6, 0x6
+
+    new-array v9, v6, [F
+
+    fill-array-data v9, :jtt_arr_y2k_dream
 
     const-string v6, "LUT_EFFECT_RL"
 
@@ -5273,6 +5277,16 @@
         0x3ecccccd    # 0.4f
         0x3e19999a    # 0.15f
         0x3e8f5c29    # 0.28f
+        0x0
+    .end array-data
+
+    :jtt_arr_y2k_dream
+    .array-data 4
+        0x3ecccccd    # 0.4f
+        0x3e8a3d71    # 0.27f
+        0x3ecccccd    # 0.4f
+        0x3e8f5c29    # 0.28f
+        0x3f400000    # 0.75f
         0x0
     .end array-data
 .end method

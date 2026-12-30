@@ -1248,9 +1248,18 @@
     :jtt_d5
     const v0, 0x7f1404a4
 
-    if-ne p0, v0, :jtt_dnone
+    if-ne p0, v0, :jtt_d6
 
     const-string v0, "Inspired by Fujifilm Classic Chrome documentary film. Muted warm saturation, deep shadow contrast, rich blues, and fine documentary grain. Great for street, overcast days, and editorial shots."
+
+    return-object v0
+
+    :jtt_d6
+    const v0, 0x7f1404a7
+
+    if-ne p0, v0, :jtt_dnone
+
+    const-string v0, "Inspired by early-2000s CCD camcorders and Y2K night memories. Milky sepia-lifted shadows, dreamy White Mist soft-focus glow, golden tungsten warmth, electric cobalt highlights, and gritty low-light CCD noise."
 
     return-object v0
 
@@ -1393,7 +1402,7 @@
     :jtt_gb7
     const v1, 0x7f140525
 
-    if-ne p1, v1, :jtt_gb_none
+    if-ne p1, v1, :jtt_gb8
 
     const/4 v2, 0x7
 
@@ -1401,12 +1410,30 @@
 
     const-string v4, "NEG"
 
+    goto :jtt_gb_draw
+
+    :jtt_gb8
+    const v1, 0x7f1404a7
+
+    if-eq p1, v1, :jtt_gb8_hit
+
+    const v1, 0x7f080157
+
+    if-ne p1, v1, :jtt_gb_none
+
+    :jtt_gb8_hit
+    const/16 v2, 0x8
+
+    const-string v3, "CCD"
+
+    const-string v4, "Y2K"
+
     :jtt_gb_draw
     sget-object v5, LB9/e;->jttBadgeCache:[Landroid/graphics/Bitmap;
 
     if-nez v5, :jtt_gb_hascache
 
-    const/16 v5, 0x8
+    const/16 v5, 0x9
 
     new-array v5, v5, [Landroid/graphics/Bitmap;
 

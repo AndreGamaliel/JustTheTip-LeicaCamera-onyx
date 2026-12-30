@@ -5081,6 +5081,10 @@
 
     if-eq p0, v4, :jtt_j_on
 
+    const/16 v4, 0xe0
+
+    if-eq p0, v4, :jtt_j_on
+
     const/16 v4, 0xe1
 
     if-ne p0, v4, :cond_9
@@ -5201,6 +5205,10 @@
     if-eq p0, v5, :jtt_k_on
 
     const/16 v5, 0xdf
+
+    if-eq p0, v5, :jtt_k_on
+
+    const/16 v5, 0xe0
 
     if-eq p0, v5, :jtt_k_on
 
@@ -12346,6 +12354,19 @@
 .method public final y(I)Lcom/xiaomi/camera/effect/EffectController$c;
     .locals 2
 
+    const v0, 0xffff
+
+    and-int/2addr v0, p1
+
+    const/16 v1, 0xe0
+
+    if-ne v0, v1, :jtt_y_stock
+
+    sget-object p0, Lcom/xiaomi/camera/effect/EffectController$c;->c:Lcom/xiaomi/camera/effect/EffectController$c;
+
+    return-object p0
+
+    :jtt_y_stock
     iget-boolean v0, p0, Lcom/xiaomi/camera/effect/EffectController;->t:Z
 
     iget v1, p0, Lcom/xiaomi/camera/effect/EffectController;->u:I

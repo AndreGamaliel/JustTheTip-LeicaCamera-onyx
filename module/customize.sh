@@ -32,9 +32,9 @@ REMOVE="
 
 ui_print " "
 ui_print "=============================================="
-ui_print " Leica Camera 6.8.003520.2 (HOS3/4 & COS17 r10.4)"
+ui_print " Leica Camera 6.8.003520.2 (HOS3/4 & COS17 r10.5)"
 ui_print " + Leica M3 / M9 / M10-R / Portra 400 /"
-ui_print "   CineStill 800T / Classic Chrome 3D LUTs"
+ui_print "   CineStill 800T / Classic Chrome / Y2K Dream"
 ui_print " + 99% JPEG / Custom Style / 4K60 Filters"
 ui_print "=============================================="
 
@@ -99,5 +99,5 @@ if [ -f "$GLOBAL_XML" ]; then
   rm -f "$GLOBAL_XML.tmp"
 fi
 
-ui_print "- Done! Reboot to load Leica Camera 6.8 (r10.4)."
+ui_print "- Done! Reboot to load Leica Camera 6.8 (r10.5)."
 ui_print " "

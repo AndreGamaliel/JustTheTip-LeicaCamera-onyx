@@ -1388,6 +1388,27 @@
 
     invoke-static/range {v0 .. v10}, LB9/j;->addCustom(Ljava/util/ArrayList;Lo3/d;IIIIIIIII)V
 
+    # 7. Y2K Dream (CCD White Mist)
+    sget-object v1, Lo3/d;->G3:Lo3/d;
+
+    const/16 v2, 0x13
+
+    const/16 v3, 0x9e
+
+    const v4, 0x7f1404a7
+
+    const v5, 0x7f080b7c
+
+    const v6, 0x7f080157
+
+    const v7, 0x7f140513
+
+    const v8, 0x7f080ae5
+
+    const/16 v10, 0x8f
+
+    invoke-static/range {v0 .. v10}, LB9/j;->addCustom(Ljava/util/ArrayList;Lo3/d;IIIIIIIII)V
+
     return-void
 .end method
 

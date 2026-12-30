@@ -1,5 +1,12 @@
 # Changelog
 
+## `v6.8.003520.2-r10.5` (2026-12-30)
+- **Added 7th custom filter — `Y2K Dream` (`CCD / Y2K`) with native White Mist soft-focus diffusion & nostalgic CCD grain:**
+  - Appended as a brand-new 7th slot (`order=19`, `Lo3/d;->G3` / `LUT_EFFECT_RL` `0xe0`) right after `Classic Chrome` in Photo & Video Leica Looks (`B9/j.smali`) and Custom Photographic Style, keeping all 6 existing custom LUTs and all 13 stock Leica Looks completely intact.
+  - Added calibrated `512×512` 3D HaldCLUT (`luts/y2k_dream.png` → `res/raw/lut_effect_rl.png` + Video HAL overlay `module/system/odm/etc/camera/videofilter/143_RedLantern.png`) featuring milky warm-sepia lifted shadows, soft vintage CCD tonal roll-off, glowing golden-amber tungsten mids, vivid electric cobalt-blue cool highlights, warm crimson reds, and muted earthy greens.
+  - Wired Xiaomi's native hardware **`WhiteMistEffect`** (`EffectController.y(I)` → `EffectController$c;->c` `WHITE_SOFT`, `LumThresh=0.1, Radius=4.0`) for both live viewfinder preview and MIVI saved JPEGs, paired with heavy native CCD grain (`0.75`), vintage corner vignette (`0.28`), and sharpening OFF (`o3/d.smali` + `EffectController.smali`).
+  - Added custom display name (`e.smali`), `(i)` description & `CCD / Y2K` 2-line badge (`B9/e.smali`, expanded badge cache to 9 slots), and bumped `post-fs-data.sh` cache flag (`680035207`) to flush stale MIVI LUT caches on upgrade.
+
 ## `v6.8.003520.2-r10.4` (2026-12-28)
 - **Fixed duplicate filters & unnamed tiles in Custom Photographic Style (`StyleWorkspace`) and filter strips:**
   - Deduplicated `ComponentRunningFilter` (`v2/T.smali`) in order by filter ID (`d.s`), removing the 6 duplicate stock slots (`0x10039`, `0x10045`, `0x1004c`, `0x10057`, `0x100df`, `0x100e1`) while keeping all 6 custom LUTs plus `Positive` & `Negative`.

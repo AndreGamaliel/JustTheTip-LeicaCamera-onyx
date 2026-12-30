@@ -733,9 +733,18 @@
     :jtt_r5
     const v0, 0x7f1404a4
 
-    if-ne p0, v0, :jtt_rnone
+    if-ne p0, v0, :jtt_r6
 
     const-string v0, "Classic Chrome"
+
+    return-object v0
+
+    :jtt_r6
+    const v0, 0x7f1404a7
+
+    if-ne p0, v0, :jtt_rnone
+
+    const-string v0, "Y2K Dream"
 
     return-object v0
 
